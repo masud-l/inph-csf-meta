@@ -74,6 +74,58 @@ egger_test <- function(result, biomarker, comparison) {
   )
 }
 
+# ---- Draw one funnel into the current plotting region ----------------------
+# Contour-enhanced funnel (contours centred on 0 at P = .10, .05, .01) with
+# the two-line header used by the forest / LOO figures: bold black title on
+# top, comparison label below in the comparison's accent colour.
+.funnel_draw <- function(fit, title, comparison_label,
+                         header_color = BIST_BLACK) {
+  metafor::funnel(fit,
+                  level = c(90, 95, 99),          # pseudo-CI contours
+                  shade = c("white", "gray90", "gray80"),
+                  refline = 0,
+                  back = "white",
+                  pch = 19, cex = 0.8,
+                  col = BIST_BLACK,
+                  xlab = "Standardized mean difference (Hedges' g)",
+                  main = "")
+  graphics::mtext(title, side = 3, line = 2.0, adj = 0,
+                  font = 2, cex = 1.05, col = BIST_BLACK)
+  graphics::mtext(comparison_label, side = 3, line = 0.9, adj = 0,
+                  font = 1, cex = 0.9, col = header_color)
+}
+
+# ---- Multi-panel funnel figure (Supplementary Figure S10) ------------------
+# panels : list of list(fit, title, comparison, color), drawn row by row.
+# Saved as PDF + 600-dpi LZW TIFF at the journal width (7.1 in).
+funnel_composite <- function(panels, file, dir, ncol = 2,
+                             width = 7.1, panel_height = 3.1) {
+  panels <- Filter(function(x) !is.null(x$fit) && x$fit$k >= PB_MIN_K, panels)
+  if (!length(panels)) {
+    message("  funnel composite: no panel with k >= ", PB_MIN_K, " - skipped.")
+    return(invisible(NULL))
+  }
+  dir.create(dir, showWarnings = FALSE, recursive = TRUE)
+  nrow   <- ceiling(length(panels) / ncol)
+  height <- panel_height * nrow
+  draw <- function() {
+    op <- graphics::par(mfrow = c(nrow, ncol), mar = c(4.2, 4.2, 3.6, 1.2),
+                        cex = 0.75, mgp = c(2.4, 0.7, 0))
+    on.exit(graphics::par(op), add = TRUE)
+    for (p in panels) .funnel_draw(p$fit, p$title, p$comparison, p$color)
+  }
+  base <- file.path(dir, file)
+  grDevices::cairo_pdf(paste0(base, ".pdf"), width = width, height = height)
+  draw(); grDevices::dev.off()
+  grDevices::tiff(paste0(base, ".tiff"), width = width, height = height,
+                  units = "in", res = RASTER_DPI, compression = "lzw",
+                  bg = "white")
+  draw(); grDevices::dev.off()
+  message("  saved: ", base, ".pdf + .tiff (", width, " x ", height,
+          " in, ", RASTER_DPI, " dpi)")
+  invisible(base)
+}
+
 # ---- Funnel plot for one fitted model ---------------------------------------
 # Saves a BIST-styled funnel as PDF + TIFF (RASTER_DPI). Built on metafor's
 # funnel() method, which draws the correct pseudo-confidence contours.
@@ -88,22 +140,7 @@ funnel_bist <- function(fit, biomarker_label_txt, comparison_label,
     # Extra top margin so the two-line header has room above the plot box.
     op <- graphics::par(mar = c(4.6, 4.4, 4.0, 1.6))
     on.exit(graphics::par(op), add = TRUE)
-
-    metafor::funnel(fit,
-                    level = c(90, 95, 99),          # pseudo-CI contours
-                    shade = c("white", "gray90", "gray80"),
-                    refline = 0,
-                    back = "white",
-                    pch = 19, cex = 0.8,
-                    col = BIST_BLACK,
-                    xlab = "Standardized mean difference (Hedges' g)",
-                    main = "")
-    # Two-line header matching the forest / LOO style: bold black biomarker
-    # name on top, comparison label below in the comparison's accent colour.
-    graphics::mtext(biomarker_label_txt, side = 3, line = 2.0, adj = 0,
-                    font = 2, cex = 1.05, col = BIST_BLACK)
-    graphics::mtext(comparison_label, side = 3, line = 0.9, adj = 0,
-                    font = 1, cex = 0.9, col = header_color)
+    .funnel_draw(fit, biomarker_label_txt, comparison_label, header_color)
   }
   base <- file.path(dir, file)
   grDevices::cairo_pdf(paste0(base, ".pdf"), width = 6, height = 5.2)

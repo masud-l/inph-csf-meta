@@ -68,17 +68,19 @@ Script 02 depends on 01; scripts 04–13 depend on 02, and 04, 07 and 11 also us
 | `MIN_K` | 3 | Minimum number of independent studies for pooling; otherwise study-level estimates only. |
 | `PI_MIN_K` | 5 | Minimum number of studies for reporting a 95% prediction interval (t distribution, k − 2 df). |
 
-- **Independent comparisons.** Each participant group contributes once to each analysis. Two cohorts compared
-  with the same comparator groups are combined; overlapping reports from the same centre are used only in
-  sensitivity analyses (sheet `List nonprimary`).
+- **Included reports.** The primary data are the corrected extraction workbooks (R1, 25 Nov 2026). Vanninen 2021
+  (same 33 controls as Vanninen 2023) and Kudo 2000 in the AD comparison (orthopaedic controls, no AD group)
+  are excluded. The two Kawamura 2021 iNPH cohorts share one comparator group and are combined. Seppälä 2012
+  (ventricular CSF; AD and iNPH classified within one cohort) is included, with a sensitivity analysis without
+  it. Every change made at R1 is listed, with its source page, in sheet `List decisions` of each workbook.
 - **Diagnostic accuracy (script 03).** iNPH is the positive condition. Bivariate (Reitsma) model when at least
   four studies contribute and the between-study correlation is not at its boundary; otherwise separate
   random-effects logit models without a summary AUC. A continuity correction of 0.5 is applied to tables with
   a zero cell; no estimate is pooled from fewer than three studies.
-- **Sensitivity analyses (script 12).** Directly reported means and SDs only; all reports including possible
-  cohort overlap; alternative reports from the same centre; median/range-derived data and a biomarker-positive
-  MCI comparator added; clinical controls added; studies with both comparator arms; AD comparisons with
-  CSF-based AD diagnosis omitted.
+- **Sensitivity analyses (script 12).** Each scenario removes rows from the primary set: directly reported
+  means and SDs only; one report per centre or series; range-derived means omitted (Said 2022, Torretta 2018
+  and 2021); Kamalian 2024 omitted; clinical control groups omitted; lumbar CSF only; studies with both
+  comparator arms; AD comparisons with CSF-based AD diagnosis omitted; Jurjević 2017 AD comparison omitted.
 - **Subgroup analyses (script 13, exploratory).** iNPH criteria, control type, assay, CSF sampling setting,
   AD criteria and shunt-responder restriction; a characteristic is tested only when at least two documented
   categories each contain at least three studies, with the omnibus test of a mixed-effects meta-regression.

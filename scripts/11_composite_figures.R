@@ -23,20 +23,29 @@
 #   size (for proofing; it scales without loss).
 # - Figure legends stay in the manuscript text, not in the image.
 #
-# Figure map (follows Figures_v4.pptx; content follows the revision rules,
-# k >= 3 to pool, so some panels moved to Supplementary Figure S6):
-#   Figure 3          A Abeta42 SROC | B p-tau181 sensitivity/specificity
+# Figure map. Panels and lettering follow the submitted figure set
+# (Figures_v3.pptx, eFigures 1-9); restored 27 Nov 2026 after the revision
+# layout had dropped four pooled analyses (sAPPb, MCP-1 and IL-8 vs HC; sAPPb
+# vs AD) that have k >= 3 in the final dataset:
+#   Figure 3          A Abeta42 SROC | B p-tau181 SROC (as submitted; restored
+#                     26 Nov 2026 with the submitted diagnostic counts)
 #   Suppl. Figure S1  HC principal: A Abeta42, B p-tau181, C NfL, D sAPPa
-#   Suppl. Figure S2  HC other pooled: A Total tau, B Abeta40
-#   Suppl. Figure S3  Ratios, HC | AD per row: A p-tau181/Abeta42,
-#                     B Abeta42/Abeta40, C Total tau/Abeta42
+#   Suppl. Figure S2  HC other pooled: A Total tau | B sAPPb, C Abeta40,
+#                     D MCP-1, E IL-8
+#   Suppl. Figure S3  Ratios: A p-tau181/Abeta42 (HC | AD),
+#                     B Abeta42/Abeta40 (HC | AD), C Abeta42/total tau (AD)
 #   Suppl. Figure S4  AD principal: A p-tau181, B Abeta42, C NfL, D sAPPa
-#   Suppl. Figure S5  AD other pooled: A Total tau, B Abeta40
-#   Suppl. Figure S6  Fewer than 3 studies (descriptive), two files:
-#                     S6a = HC, S6b = AD
+#   Suppl. Figure S5  AD other pooled: A Total tau | B Abeta40, C sAPPb
+#   Suppl. Figure S6  Reported in 2 studies (descriptive, not pooled):
+#                     A Abeta42/total tau (HC), B MBP (HC), C Abeta38 (HC),
+#                     D YKL-40 (HC), E p-tau181/total tau (AD)
+#                     (outcomes from a single study are not plotted, as in
+#                     the submission; the script lists them when it runs)
 #   Suppl. Figure S7  Leave-one-out, Abeta42 (HC | AD)
 #   Suppl. Figure S8  Leave-one-out, p-tau181 (HC | AD)
 #   Suppl. Figure S9  Age: A subgroup forest (HC | AD), B meta-regression (HC | AD)
+#   Suppl. Figure S10 Funnel plots, Abeta42, p-tau181, total tau (HC | AD): by
+#                     Step 08 (base graphics), saved in the same folder
 # Output files are named Figure3_* and Supplementary_Figure_S<n>_*.
 # Figure 2 is made in GraphPad from Effect_size_revised.xlsx (R alternative:
 # Step 05).
@@ -71,6 +80,8 @@ OUT_DIR <- file.path(PATHS$figures, "composite")
 dir.create(OUT_DIR, showWarnings = FALSE, recursive = TRUE)
 
 smd_results <- readRDS(file.path(PATHS$tables, "smd_results.rds"))
+# get_ref() (loaded from Step 09) looks up smd_results in the global scope
+assign("smd_results", smd_results, envir = globalenv())
 clean_smd   <- readRDS(file.path(PATHS$tables, "clean_data.rds"))$smd
 dr          <- readRDS(file.path(PATHS$tables, "diagnostic_results.rds"))
 
@@ -121,8 +132,13 @@ find_res <- function(bm, cmp) {
   hit[[1]]
 }
 
+# Every SMD panel drawn is recorded, so the script can check at the end that
+# no pooled analysis is missing from the figures.
+.plotted <- character(0)
+
 smd_panel <- function(bm, cmp, label) {
   r <- find_res(bm, cmp)
+  .plotted <<- c(.plotted, paste(bm, cmp, sep = " | "))
   p <- forest_bist(r, order_by = "effect") +
     plot_annotation(title = label, theme = annot_theme(cmp))
   k <- r$summary$k
@@ -247,17 +263,20 @@ message("Building composite figures (final width ", FINAL_WIDTH, " in) ...")
 
 # ---- Figure 3: diagnostic accuracy vs AD ------------------------------------
 safe_build("Figure 3", {
-  ab <- dr$reitsma[["ab42"]]
-  p_sroc <- sroc_bist(ab$fit, dta = ab$data, title = "A. Aβ42",
-                      auc = ab$summary$AUC, comp = AD, save = FALSE) +
-    label_theme
-  ps <- dplyr::filter(dr$per_study, biomarker == "p-tau181",
-                      comparison == AD)
-  p_dta <- paired_dta_forest(ps, dr$reitsma[["p-tau181"]]$summary,
-                             comparison = AD) +
-    plot_annotation(title = "B. p-tau181", theme = annot_theme(AD))
-  save_composite(compose_rows(list(list(panel(p_sroc, 5.5, 5.5),
-                                        panel(p_dta, 9, 5.5)))),
+  # Two bivariate SROC panels, as in the submitted manuscript: A Abeta42
+  # (k = 5), B p-tau181 (k = 6). Both fits have rho = 1 (see
+  # diagnostic_model_details.csv); DTA_BOUNDARY_FALLBACK = FALSE keeps them.
+  sroc_panel <- function(bm, label) {
+    r <- dr$reitsma[[bm]]
+    if (is.null(r) || is.null(r$fit))
+      stop("no bivariate fit for ", bm,
+           " (check DTA_BOUNDARY_FALLBACK in R/meta_diagnostic.R)")
+    sroc_bist(r$fit, dta = r$data, title = label,
+              auc = r$summary$AUC, comp = AD, save = FALSE) + label_theme
+  }
+  save_composite(compose_rows(list(list(
+                   panel(sroc_panel("ab42",     "A. Aβ42"),    5.5, 5.5),
+                   panel(sroc_panel("p-tau181", "B. p-tau181"), 5.5, 5.5)))),
                  "Figure3_diagnostic_accuracy")
 })
 
@@ -277,46 +296,47 @@ safe_build("Supplementary Figure S4", save_composite(compose_columns(
   "Supplementary_Figure_S4_AD_principal"))
 
 # ---- Supplementary Figures S2 / S5: other pooled biomarkers -----------------
+# Layout as submitted: total tau (tall) on the left, the others stacked right.
 safe_build("Supplementary Figure S2", save_composite(compose_columns(
   left  = list(smd_panel("tTau", HC, L("A", "tTau"))),
-  right = list(smd_panel("AB40", HC, L("B", "AB40")))),
+  right = list(smd_panel("sAPPbeta", HC, L("B", "sAPPbeta")),
+               smd_panel("AB40",     HC, L("C", "AB40")),
+               smd_panel("MCP-1",    HC, L("D", "MCP-1")),
+               smd_panel("IL-8",     HC, L("E", "IL-8")))),
   "Supplementary_Figure_S2_HC_other"))
 
 safe_build("Supplementary Figure S5", save_composite(compose_columns(
   left  = list(smd_panel("tTau", AD, L("A", "tTau"))),
-  right = list(smd_panel("AB40", AD, L("B", "AB40")))),
+  right = list(smd_panel("AB40",     AD, L("B", "AB40")),
+               smd_panel("sAPPbeta", AD, L("C", "sAPPbeta")))),
   "Supplementary_Figure_S5_AD_other"))
 
-# ---- Supplementary Figure S3: ratios, HC (left) | AD (right) per row --------
+# ---- Supplementary Figure S3: ratios ----------------------------------------
+# Rows A and B: HC (left) | AD (right). Row C: Abeta42/total tau vs AD only;
+# its HC version (2 studies) is panel A of Supplementary Figure S6.
 safe_build("Supplementary Figure S3", save_composite(compose_rows(list(
   list(smd_panel("pTau/AB42", HC, L("A", "pTau/AB42")),
        smd_panel("pTau/AB42", AD, " ")),
   list(smd_panel("AB42/AB40", HC, L("B", "AB42/AB40")),
        smd_panel("AB42/AB40", AD, " ")),
-  list(smd_panel("tTau/AB42", HC, L("C", "tTau/AB42")),
-       smd_panel("tTau/AB42", AD, " ")))),
+  list(smd_panel("AB42/tTau", AD, L("C", "AB42/tTau"))))),
   "Supplementary_Figure_S3_ratios"))
 
-# ---- Supplementary Figure S6: outcomes reported in fewer than MIN_K studies -
-descr_keys <- function(cmp, exclude) {
-  s <- do.call(rbind, lapply(smd_results, function(r) r$summary))
-  s <- s[s$comparison == cmp & s$k < MIN_K & !(s$biomarker %in% exclude), ]
-  s$biomarker[order(-s$k, s$biomarker)]
-}
-two_cols <- function(bms, cmp) {
-  ps <- Map(function(bm, i) smd_panel(bm, cmp, L(LETTERS[i], bm)),
-            bms, seq_along(bms))
+# ---- Supplementary Figure S6: outcomes reported in 2 studies ----------------
+# One figure, as submitted; each panel's subtitle names its comparison.
+S6_PANELS <- list(c("AB42/tTau", HC), c("MBP", HC), c("AB38", HC),
+                  c("YKL-40", HC), c("pTau/tTau", AD))
+safe_build("Supplementary Figure S6", {
+  ps <- Map(function(x, i) {
+    if (find_res(x[1], x[2])$summary$k >= MIN_K)
+      stop(x[1], " / ", x[2], " now has >= ", MIN_K,
+           " studies: move it to a pooled figure")
+    smd_panel(x[1], x[2], L(LETTERS[i], x[1]))
+  }, S6_PANELS, seq_along(S6_PANELS))
   odd <- seq_along(ps) %% 2 == 1
-  compose_columns(left = ps[odd], right = ps[!odd])
-}
-# HC ratios with k < 3 are already shown in Supplementary Figure S3, next to
-# their AD panel.
-safe_build("Supplementary Figure S6a", save_composite(
-  two_cols(descr_keys(HC, exclude = c("pTau/AB42", "tTau/AB42")), HC),
-  "Supplementary_Figure_S6a_descriptive_HC"))
-safe_build("Supplementary Figure S6b", save_composite(
-  two_cols(descr_keys(AD, exclude = character(0)), AD),
-  "Supplementary_Figure_S6b_descriptive_AD"))
+  save_composite(compose_columns(left = ps[odd], right = ps[!odd]),
+                 "Supplementary_Figure_S6_descriptive")
+})
 
 # ---- Supplementary Figures S7 / S8: leave-one-out ---------------------------
 safe_build("Supplementary Figure S7", save_composite(compose_rows(list(list(
@@ -337,5 +357,20 @@ safe_build("Supplementary Figure S9", {
                                    list(a_hc$reg, a_ad$reg))),
                  "Supplementary_Figure_S9_age")
 })
+
+# ---- Check: every pooled SMD analysis appears in a figure -------------------
+all_s <- do.call(rbind, lapply(smd_results, function(r)
+  if (!is.null(r$summary))
+    data.frame(key = paste(r$summary$biomarker, r$summary$comparison,
+                           sep = " | "),
+               k = r$summary$k, pooled = !is.null(r$fit))))
+not_shown <- all_s[!all_s$key %in% .plotted, ]
+if (any(not_shown$pooled))
+  message("\n  ! POOLED analyses not shown in any figure: ",
+          paste(not_shown$key[not_shown$pooled], collapse = "; "))
+if (any(!not_shown$pooled))
+  message("\n  Not plotted (fewer than ", MIN_K, " studies, not pooled): ",
+          paste(sprintf("%s (k = %d)", not_shown$key[!not_shown$pooled],
+                        not_shown$k[!not_shown$pooled]), collapse = "; "))
 
 message("\n11_composite_figures.R complete. See ", OUT_DIR, "/")

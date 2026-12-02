@@ -4,13 +4,12 @@
 # Bivariate (Reitsma) model for paired sensitivity / specificity, plus
 # per-study exact (Clopper-Pearson) confidence intervals.
 #
-# SCOPE NOTE: only iNPH-vs-AD has enough studies to pool (ab42 k = 5,
-# p-tau181 k = 5; revision counts, iNPH = positive condition). iNPH-vs-HC and
-# sAPP-alpha each have a single study and are handled descriptively. The
-# bivariate model needs >= 4 studies and is only stable at >= 10 - treat the
-# pooled estimates as exploratory. When the between-study correlation reaches
-# its boundary (|rho| > RHO_BOUNDARY), run_reitsma_one() reports separate
-# univariate logit estimates and no AUC (p-tau181 in the revision).
+# SCOPE NOTE: only iNPH-vs-AD has enough studies to pool (submitted counts:
+# ab42 k = 5, p-tau181 k = 6). iNPH-vs-HC and sAPP-alpha each have a single
+# study and are handled descriptively. The bivariate model needs >= 4 studies
+# and is only stable at >= 10 - treat the pooled estimates as exploratory.
+# When the between-study correlation reaches its boundary (|rho| >
+# RHO_BOUNDARY), the behaviour is set by DTA_BOUNDARY_FALLBACK (below).
 #
 # IMPLEMENTATION NOTE: the Reitsma model is parameterised on the logit scale
 # in terms of sensitivity and the FALSE-POSITIVE RATE (FPR), not specificity.
@@ -100,6 +99,16 @@ diagnostic_per_study <- function(d) {
 # the bivariate summary curve and AUC are then not identifiable.
 RHO_BOUNDARY <- 0.99
 
+# What to do when rho reaches the boundary.
+#   FALSE (current setting): report the bivariate (Reitsma) estimates, SROC
+#          curve and AUC as in the submitted manuscript. Restored on
+#          26 Nov 2026 at the lead author's decision. With the submitted
+#          counts both Abeta42 and p-tau181 have rho = 1.000; the value is
+#          still recorded in the summary (column rho) and model-details table.
+#   TRUE : switch to separate univariate logit models, no SROC curve or AUC
+#          (the approach used in the intermediate revision draft).
+DTA_BOUNDARY_FALLBACK <- FALSE
+
 # ---- Separate univariate random-effects logit models (fallback) ------------
 # Used when the bivariate correlation reaches its boundary. Same continuity
 # rule as the bivariate fit: 0.5 added to every cell of a study table that
@@ -165,7 +174,13 @@ run_reitsma_one <- function(d, min_k = 4) {
   if (is.na(rho))
     message("  ! ", d$biomarker[1], ": between-study correlation unavailable;",
             " boundary check not possible.")
-  if (boundary) {
+  if (boundary && !DTA_BOUNDARY_FALLBACK) {
+    message("  ", d$biomarker[1], ": bivariate correlation at boundary (rho = ",
+            sprintf("%.3f", rho), ") - bivariate estimates, SROC curve and AUC ",
+            "reported as submitted (DTA_BOUNDARY_FALLBACK = FALSE).")
+    model <- "bivariate (Reitsma); correlation at boundary"
+  }
+  if (boundary && DTA_BOUNDARY_FALLBACK) {
     message("  ", d$biomarker[1], ": bivariate correlation at boundary (rho = ",
             sprintf("%.3f", rho), ") - reporting separate univariate logit ",
             "models; no summary ROC curve or AUC.")

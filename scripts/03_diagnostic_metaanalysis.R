@@ -14,21 +14,25 @@
 # Pool empirical sensitivity, specificity, and AUC for biomarkers with
 # sufficient studies reporting paired 2x2 data. In the included literature
 # this was possible only for iNPH vs Alzheimer disease (AB42, k = 5;
-# p-tau181, k = 5). iNPH is the positive condition (tp + fn = iNPH arm,
-# fp + tn = AD arm; counts harmonised for the revision, Supplementary Table S5).
+# p-tau181, k = 6, Kawamura 2021 included).
+#
+# DATA (26 Nov 2026): data/diagnostic_performance.xlsx is the SUBMITTED
+# version (Sheet1 only), restored from Archieved/data/ at the lead author's
+# decision. The corrected revision workbook is kept as
+# data/diagnostic_performance_corrected_2026-11-26.xlsx.
 #
 # Methods
 # -------
 # - Bivariate random-effects (Reitsma) model via mada::reitsma().
 # - Continuity correction of 0.5 for studies with a zero cell.
 # - Summary operating point, SROC curve, and pooled AUC.
-# - If the between-study correlation reaches its boundary (|rho| > 0.99),
-#   sensitivity and specificity are pooled in separate univariate random-
-#   effects logit models and no SROC curve or AUC is reported (p-tau181).
-# - Sensitivity analysis: p-tau181 with Kawamura et al. 2021 added back.
-#   Kawamura is held out of the primary p-tau181 analysis because study
-#   eligibility depended on p-tau181; its 2x2 row is on the "Not_primary"
-#   sheet of diagnostic_performance.xlsx.
+# - Between-study correlation at its boundary (|rho| > 0.99): handled as set
+#   by DTA_BOUNDARY_FALLBACK in R/meta_diagnostic.R (FALSE = report the
+#   bivariate results as submitted; rho is recorded in the outputs).
+# - Sensitivity analysis (as submitted): p-tau181 excluding Kawamura et al.
+#   2021, written as "p-tau181 (excl. Kawamura)". If a "Not_primary" sheet
+#   with a reserved Kawamura row exists (corrected workbook), the add-back
+#   analysis below is run instead.
 # - (Revision) The SMD-derived AUC, pnorm(|SMD|/sqrt(2)), was removed: a single
 #   empirical comparison cannot validate it, and it is not reported.
 # - Estimates from 5-6 studies are reported as preliminary.
@@ -116,6 +120,21 @@ Sensitivity: p-tau181 with Kawamura 2021 added back, k = ",
     }
   } else {
     message("\n(Kawamura p-tau181 sensitivity row not found on Not_primary)")
+  }
+}
+
+# ---- Sensitivity analysis as submitted: p-tau181 excluding Kawamura 2021 ---
+# Runs when Kawamura is part of the primary p-tau181 set (submitted workbook).
+ptau_primary <- as.data.frame(dplyr::filter(diag_ad, biomarker == "p-tau181"))
+if (any(grepl("Kawamura", ptau_primary$study))) {
+  excl <- ptau_primary[!grepl("Kawamura", ptau_primary$study), , drop = FALSE]
+  message("\nSensitivity: p-tau181 excluding Kawamura 2021, k = ", nrow(excl))
+  sx <- run_reitsma_one(excl)
+  if (!is.null(sx$summary)) {
+    sx$summary$biomarker <- "p-tau181 (excl. Kawamura)"
+    print(sx$summary, row.names = FALSE, digits = 3)
+    pooled_rows[["p-tau181_exclKawamura"]] <- sx$summary
+    reitsma_results[["p-tau181_exclKawamura"]] <- sx
   }
 }
 

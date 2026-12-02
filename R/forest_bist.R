@@ -20,6 +20,15 @@
   suppressWarnings(as.numeric(y))
 }
 
+# ---- P value as written in the text: "< .001", "= .032", "> .99" -----------
+# Same rounding as fmt_p() in scripts/07_tables.R (3 decimals, no leading zero).
+.fmt_p_text <- function(p) {
+  if (is.na(p))   return("not estimable")
+  if (p < 0.001)  return("< .001")
+  if (p > 0.99)   return("> .99")
+  paste("=", sub("^0", "", sprintf("%.3f", p)))
+}
+
 # ---- Build the per-row plotting frame from a run_smd_one() result -----------
 .forest_frame <- function(result, order_by = "effect") {
   es <- result$es
@@ -52,11 +61,19 @@
 # comparison : "iNPH_vs_HC" / "iNPH_vs_AD"; defaults to result$summary$comparison
 # xlab       : x-axis label
 # order_by   : "effect" | "year" | "alpha" | "none"
+# show_pi    : NULL (default) = draw the 95% prediction interval for the
+#              principal biomarkers (PI_BIOMARKERS) when k >= PI_MIN_K;
+#              TRUE / FALSE forces it on / off (still needs k >= PI_MIN_K).
+#              Added in the revision (Reviewer request). The interval is the
+#              one already computed in Step 02 (summary$pi_lb / pi_ub); this
+#              function only draws it, so no estimate changes.
+PI_BIOMARKERS <- c("AB42", "NFL", "pTau181", "tTau")
 forest_bist <- function(result,
                         biomarker  = NULL,
                         comparison = NULL,
                         xlab       = "Standardized mean difference (Hedges' g)",
-                        order_by   = "effect") {
+                        order_by   = "effect",
+                        show_pi    = NULL) {
 
   # --- Resolve identity and styling -----------------------------------------
   if (is.null(biomarker))  biomarker  <- result$summary$biomarker
@@ -82,6 +99,14 @@ forest_bist <- function(result,
     y = c(1,         1 + 0.32,   1,         1 - 0.32)
   )
 
+  # 95% prediction interval (already computed in run_smd_one / Step 02).
+  pi_lb <- if (has_pool) result$summary$pi_lb else NA_real_
+  pi_ub <- if (has_pool) result$summary$pi_ub else NA_real_
+  if (is.null(show_pi))
+    show_pi <- toupper(biomarker) %in% toupper(PI_BIOMARKERS)
+  show_pi <- isTRUE(show_pi) && has_pool && result$fit$k >= PI_MIN_K &&
+    is.finite(pi_lb) && is.finite(pi_ub)
+
   # Shared y scale across all three panels. The top limit leaves a full extra
   # row of headroom ABOVE the topmost study for the column-header row, plus a
   # margin so the header text is never clipped. Increase the "+ 1.8" if headers
@@ -93,7 +118,8 @@ forest_bist <- function(result,
   df$box <- scales::rescale(sqrt(df$weight), to = c(2, 6.5))
 
   # --- x-axis range: pad symmetrically around 0 ------------------------------
-  x_rng <- range(c(df$ci_lb, df$ci_ub, diamond$x, 0))
+  x_rng <- range(c(df$ci_lb, df$ci_ub, diamond$x, 0,
+                   if (show_pi) c(pi_lb, pi_ub)))
   x_pad <- diff(x_rng) * 0.08
   x_lim <- c(x_rng[1] - x_pad, x_rng[2] + x_pad)
 
@@ -128,6 +154,16 @@ forest_bist <- function(result,
     geom_point(data = df, aes(x = estimate, y = y, size = box),
                shape = 15, colour = BIST_BLACK) +
     scale_size_identity() +
+    # Prediction interval: thin line with end caps through the pooled row,
+    # drawn first so the diamond sits on top of it.
+    { if (show_pi)
+        geom_segment(data = data.frame(x = pi_lb, xend = pi_ub),
+                     aes(x = x, xend = xend, y = 1, yend = 1),
+                     colour = comp_col, linewidth = 0.5) } +
+    { if (show_pi)
+        geom_segment(data = data.frame(x = c(pi_lb, pi_ub)),
+                     aes(x = x, xend = x, y = 1 - 0.16, yend = 1 + 0.16),
+                     colour = comp_col, linewidth = 0.5) } +
     { if (has_pool)
         geom_polygon(data = diamond, aes(x = x, y = y),
                      fill = comp_col, colour = comp_col) } +
@@ -165,18 +201,30 @@ forest_bist <- function(result,
     theme_void(base_family = BIST_FONT) +
     theme(plot.margin = margin(12, 8, 12, 6))
 
-  # --- Heterogeneity caption -------------------------------------------------
+  # --- Caption: pooled-effect P, then heterogeneity -------------------------
+  # (Revision, 27 Nov 2026) The caption first gives the P value of the pooled
+  # SMD (z test of SMD = 0; f$pval) - the same P as in the Results text,
+  # Table 2 and Supplementary Table S3 - and then the heterogeneity statistics,
+  # with Cochran's Q test (f$QEp) labelled as such. The earlier caption showed
+  # only "Q-test P", which readers could mistake for the P of the pooled effect.
   cap <- if (has_pool) {
     f <- result$fit
-    sprintf("Random-effects model (%s). k = %d studies. I-squared = %.0f%%, tau-squared = %.3f, Q-test P %s.",
-            f$method, f$k, f$I2, f$tau2,
-            ifelse(f$QEp < 0.001, "< .001", sprintf("= %.3f", f$QEp)))
+    # Two lines, so the caption stays within the panel width.
+    sprintf(paste0("Random-effects model (%s). k = %d studies. Pooled effect P %s.\n",
+                   "Heterogeneity: I\u00B2 = %.0f%%, \u03C4\u00B2 = %.3f, Cochran's Q P %s."),
+            f$method, f$k, .fmt_p_text(f$pval), f$I2, f$tau2, .fmt_p_text(f$QEp))
   } else if (nrow(df) == 1) {
     "Single study - descriptive estimate only; not pooled."
   } else {
     sprintf("k = %d studies (fewer than %d) - individual estimates shown; not pooled.",
             nrow(df), MIN_K)
   }
+
+  # Explain the prediction-interval line in the caption (last line).
+  if (show_pi)
+    cap <- paste0(cap, sprintf(
+      "\nThin line through the diamond: 95%% prediction interval (%.2f to %.2f; t distribution, k - 2 df).",
+      pi_lb, pi_ub))
 
   # --- Compose: title = biomarker, subtitle = comparison (colour-coded) ------
   combined <- patchwork::wrap_plots(p_lab, p_for, p_num,

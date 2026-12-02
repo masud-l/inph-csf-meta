@@ -13,19 +13,16 @@
 #   Scenario                                   Reviewer comments
 #   ---------------------------------------    -------------------------------
 #   Directly reported means and SDs only       R1.7 converted data, R1.10, R3.3
-#   All reports incl. possible cohort overlap  R1.1 participant overlap, R1.7
-#   Yang L 2023 substituted for Yang F 2023    R1.1 overlap (same hospital)
-#   Both Yang 2023 reports omitted             R1.1
-#   de Geus 2023 substituted for 2025          R1.1 overlap (same biobank)
-#   Said 2022 added (range-derived)            R1.7 converted data, R1.10
-#   Torretta 2018 / 2021 added, one at a time  R1.7, R1.10 (range-derived)
-#   Kamalian 2024 added (MCI-AD comparator)    R1.8 comparator definition
-#   Clinical controls added (vs HC)            R1.7 control selection, R1.8,
+#   One report per centre or series            R1.1 participant overlap, R1.7
+#   Said 2022 and Torretta 2018/2021 omitted   R1.7, R1.10 (range-derived)
+#   Kamalian 2024 omitted                      R1.8 comparator definition
+#   Clinical controls omitted (vs HC)          R1.7 control selection, R1.8,
 #                                              R2.1
+#   Lumbar CSF only (ventricular omitted)      CSF sampling site
 #   Studies with both an HC and an AD arm      R1.7 dual-comparator pattern
 #
 # It also writes the per-study HC and AD SMDs for studies with both arms, the
-# age meta-regression with each Torretta report added (decision 4), and the
+# age meta-regression with each Torretta report omitted (decision 4), and the
 # R session information (package versions, R1.10). Prediction intervals
 # (R1.7) are produced by Step 02 for the primary analysis and here for every
 # scenario.
@@ -33,10 +30,11 @@
 # Where the rows come from
 # ------------------------
 # - Primary rows: output/tables/clean_data.rds (Step 01).
-# - Sensitivity rows: the "List nonprimary" sheet of each workbook. Rows are
-#   selected by their Disposition text (e.g. "All-reports sensitivity",
-#   "Substitute for Yang F") or by study name; rows on hold (lumbar n unknown,
-#   overlapping arms, different index, non-AD comparator) are never used.
+# - R1 (25 Nov 2026): the primary sheets are the reviewed workbooks minus
+#   Vanninen 2021, Seppala 2012 and Kudo 2000 (AD); see sheet List decisions. Every
+#   sensitivity scenario below therefore REMOVES rows from the primary set.
+#   The "List nonprimary" sheet now holds only excluded or unusable rows and
+#   is not read here.
 # - Direct vs converted means/SDs: data/conversion_status.csv, one row per
 #   primary row, derived from Dr. Nila's conversion_audit.csv (24 Nov 2026).
 #   direct_mean_sd = 0 marks means/SDs estimated from medians and quartiles
@@ -46,7 +44,7 @@
 # -------
 # output/tables/sensitivity_smd.csv
 # output/tables/sensitivity_dual_comparator_studies.csv
-# output/tables/sensitivity_age_addback.csv
+# output/tables/sensitivity_age_torretta.csv
 # output/tables/Supplementary_Table_S6_sensitivity.docx
 # output/tables/session_info.txt
 #
@@ -69,9 +67,21 @@ library(officer)
 # dropped. Change here if the manuscript numbers it differently.
 SENS_TABLE_LABEL <- "Supplementary Table S6"
 
-# Mean iNPH age of the Torretta cohorts (as entered in column R before the
-# rows moved to "List nonprimary"); used only for the age add-back.
-TORRETTA_AGE <- c("Torretta et al., 2018" = 85, "Torretta et al., 2021" = 86)
+# Reports from the same centre or series whose participants may overlap
+# (not stated in the publications). The one-report scenario keeps, for each
+# biomarker x comparison, the report with the largest total n in each group.
+OVERLAP_GROUPS <- list(
+  Jeppsson   = "^Jeppsson et al\\., 20(13|16|19)",
+  Santangelo = "^Santangelo et al\\., 20(17|19)",
+  Torretta   = "^Torretta et al\\., 20(18|21)",
+  deGeus     = "^de Geus et al\\., 20(23|25)",
+  Yang       = "^Yang [FL] et al\\., 2023")
+# Range-derived means (medians and ranges converted).
+RANGE_DERIVED <- "^(Said et al\\., 2022|Torretta et al\\., 20(18|21))"
+# Healthy-control arms that were clinical, non-neurodegenerative patients
+# rather than volunteers or surgical patients.
+CLINICAL_HC <- c("Schirinzi et al., 2015", "de Geus et al., 2023",
+                 "de Geus et al., 2025", "Pyykko et al., 2014")
 
 COLS <- c("study", "biomarker", "comparison", "sheet",
           "En", "Em", "Esd", "Cn", "Cm", "Csd", "CSF_Type", "iNPH_age")
@@ -81,46 +91,24 @@ WB   <- c(iNPH_vs_HC = file.path(PATHS$data, "CSF_iNPH_vs_HC.xlsx"),
 # ---- Primary rows -----------------------------------------------------------
 prim <- readRDS(file.path(PATHS$tables, "clean_data.rds"))$smd[, COLS]
 
-# ---- Non-primary rows (both workbooks) --------------------------------------
-read_nonprimary <- function(path, comparison) {
-  np <- as.data.frame(suppressMessages(readxl::read_excel(
-    path, sheet = "List nonprimary", .name_repair = "minimal")))
-  num <- function(v) suppressWarnings(as.numeric(trimws(as.character(v))))
-  out <- data.frame(
-    disposition = trimws(as.character(np[[1]])),
-    study       = trimws(as.character(np[[2]])),
-    sheet       = trimws(as.character(np[[3]])),
-    En = num(np[[4]]), Em = num(np[[5]]), Esd = num(np[[6]]),
-    Cn = num(np[[7]]), Cm = num(np[[8]]), Csd = num(np[[9]]),
-    stringsAsFactors = FALSE)
-  out <- out[!is.na(out$study) & out$study != "", , drop = FALSE]
-  out$biomarker  <- clean_biomarker(out$sheet)
-  out$comparison <- comparison
-  out$CSF_Type   <- NA_character_
-  out$iNPH_age   <- NA_real_
-  usable <- with(out, !is.na(En) & !is.na(Em) & !is.na(Esd) & !is.na(Cn) &
-                   !is.na(Cm) & !is.na(Csd) & Esd > 0 & Csd > 0)
-  out[usable, , drop = FALSE]
+# ---- Scenario helpers -------------------------------------------------------
+drop_studies <- function(d, pattern, comparison = NULL) {
+  hit <- grepl(pattern, d$study)
+  if (!is.null(comparison)) hit <- hit & d$comparison == comparison
+  d[!hit, , drop = FALSE]
 }
-np_all <- rbind(read_nonprimary(WB[["iNPH_vs_HC"]], "iNPH_vs_HC"),
-                read_nonprimary(WB[["iNPH_vs_AD"]], "iNPH_vs_AD"))
-message("Non-primary rows with complete data: ", nrow(np_all))
-
-np_disp  <- function(prefix)                      # rows by Disposition text
-  np_all[startsWith(np_all$disposition, prefix), COLS, drop = FALSE]
-np_study <- function(pattern, comparison = NULL) { # rows by study name
-  hit <- grepl(pattern, np_all$study)
-  if (!is.null(comparison)) hit <- hit & np_all$comparison == comparison
-  np_all[hit, COLS, drop = FALSE]
-}
-add_rows <- function(base, rows) rbind(base, rows[, COLS, drop = FALSE])
-# Replace the rows of `drop_pattern` studies by `subs`, only for the
-# biomarker x comparison combinations that `subs` covers.
-swap_rows <- function(base, subs, drop_pattern) {
-  covered <- paste(subs$comparison, subs$biomarker)
-  drop <- grepl(drop_pattern, base$study) &
-    paste(base$comparison, base$biomarker) %in% covered
-  rbind(base[!drop, , drop = FALSE], subs[, COLS, drop = FALSE])
+one_report <- function(d) {
+  d$.tot <- d$En + d$Cn
+  drop <- rep(FALSE, nrow(d))
+  for (pat in OVERLAP_GROUPS) {
+    g <- grepl(pat, d$study)
+    for (key in unique(paste(d$comparison, d$biomarker)[g])) {
+      idx <- which(g & paste(d$comparison, d$biomarker) == key)
+      if (length(idx) > 1) drop[idx[-which.max(d$.tot[idx])]] <- TRUE
+    }
+  }
+  d$.tot <- NULL
+  d[!drop, , drop = FALSE]
 }
 within_study <- function(d) {
   id   <- paste(d$study, d$biomarker)
@@ -162,37 +150,28 @@ drop_ad <- function(d, studies)
   d[!(d$comparison == "iNPH_vs_AD" & d$study %in% studies), , drop = FALSE]
 
 # ---- Scenarios --------------------------------------------------------------
-clinical_ctrl <- rbind(np_disp("Clinical controls only"),
-                       np_disp("Clinical CU only")[
-                         grepl("^de Geus et al\\., 2025",
-                               np_disp("Clinical CU only")$study), ])
 SCENARIOS <- list(
   list(id = "primary", label = "Primary analysis", data = prim),
   list(id = "direct_only", label = "Directly reported means and SDs only",
        data = prim[direct %in% 1, , drop = FALSE]),
-  list(id = "all_reports",
-       label = "All reports, including possible cohort overlap",
-       data = add_rows(prim, np_disp("All-reports"))),
-  list(id = "yang_L", label = "Yang L 2023 substituted for Yang F 2023",
-       data = swap_rows(prim, np_disp("Substitute for Yang F"),
-                        "^Yang F et al")),
-  list(id = "yang_none", label = "Both Yang 2023 reports omitted",
-       data = prim[!grepl("^Yang [FL] et al", prim$study), , drop = FALSE]),
-  list(id = "degeus_2023", label = "de Geus 2023 substituted for de Geus 2025",
-       data = swap_rows(prim, np_disp("Substitute for de Geus 2025"),
-                        "^de Geus et al\\., 2025")),
-  list(id = "said", label = "Said 2022 added (range-derived)",
-       data = add_rows(prim, np_study("^Said et al"))),
-  list(id = "torretta_2018", label = "Torretta 2018 added (range-derived)",
-       data = add_rows(prim, np_study("^Torretta et al\\., 2018"))),
-  list(id = "torretta_2021", label = "Torretta 2021 added (range-derived)",
-       data = add_rows(prim, np_study("^Torretta et al\\., 2021"))),
-  list(id = "kamalian",
-       label = "Kamalian 2024 added (biomarker-positive MCI as comparator)",
-       data = add_rows(prim, np_study("^Kamalian", "iNPH_vs_AD"))),
-  list(id = "clinical_controls",
-       label = "Clinical controls added to healthy controls",
-       data = add_rows(prim, clinical_ctrl)),
+  list(id = "one_report",
+       label = "One report per centre or series (possible participant overlap)",
+       data = one_report(prim)),
+  list(id = "range_omitted",
+       label = "Said 2022 and Torretta 2018 and 2021 omitted (range-derived means)",
+       data = drop_studies(prim, RANGE_DERIVED)),
+  list(id = "kamalian_omitted", label = "Kamalian 2024 omitted",
+       data = drop_studies(prim, "^Kamalian")),
+  list(id = "seppala_omitted",
+       label = "Seppälä 2012 omitted (AD and iNPH classified within one cohort)",
+       data = drop_studies(prim, "^Sepp")),
+  list(id = "clinical_controls_omitted",
+       label = "Clinical control groups omitted from the healthy-control comparison",
+       data = prim[!(prim$comparison == "iNPH_vs_HC" &
+                       prim$study %in% CLINICAL_HC), , drop = FALSE]),
+  list(id = "lumbar_only", label = "Lumbar CSF only (ventricular CSF omitted)",
+       data = prim[is.na(prim$CSF_Type) |
+                     tolower(trimws(prim$CSF_Type)) == "lumbar", , drop = FALSE]),
   list(id = "within_study",
        label = "Studies with both a healthy-control and an AD arm",
        data = within_study(prim)),
@@ -302,7 +281,9 @@ for (bm in intersect(c("AB42", "pTau181", "tTau", "NFL"), dual$biomarker)) {
                   paste(sprintf("%s %d", names(tab), tab), collapse = "; ")))
 }
 
-# ---- Age meta-regression with each Torretta report added (decision 4) -------
+# ---- Age meta-regression with each Torretta report omitted (decision 4) -----
+# The Torretta cohorts are the oldest (mean iNPH age 85 and 86 years) and may
+# drive the age slope.
 age_rows <- list()
 for (cmp in c("iNPH_vs_HC", "iNPH_vs_AD")) {
   fit_row <- function(dat, label) {
@@ -312,20 +293,19 @@ for (cmp in c("iNPH_vs_HC", "iNPH_vs_AD")) {
                ci_ub = reg$ci[2], p_value = reg$p, R2_percent = reg$R2)
   }
   age_rows[[length(age_rows) + 1]] <- fit_row(prim, "Primary analysis")
-  for (st in names(TORRETTA_AGE)) {
-    tr <- np_all[np_all$study == st & np_all$biomarker == "AB42" &
-                   np_all$comparison == cmp, COLS, drop = FALSE]
-    if (!nrow(tr)) next
-    tr$iNPH_age <- TORRETTA_AGE[[st]]
+  for (st in c("Torretta et al., 2018", "Torretta et al., 2021")) {
+    if (!any(prim$study == st & prim$comparison == cmp &
+             prim$biomarker == "AB42" & !is.na(prim$iNPH_age))) next
     age_rows[[length(age_rows) + 1]] <-
-      fit_row(rbind(prim, tr), sprintf("%s added (mean age %g)", st,
-                                       TORRETTA_AGE[[st]]))
+      fit_row(prim[prim$study != st, , drop = FALSE], paste(st, "omitted"))
   }
+  age_rows[[length(age_rows) + 1]] <-
+    fit_row(drop_studies(prim, "^Torretta"), "Both Torretta reports omitted")
 }
 age_tbl <- do.call(rbind, age_rows)
-write.csv(age_tbl, file.path(PATHS$tables, "sensitivity_age_addback.csv"),
+write.csv(age_tbl, file.path(PATHS$tables, "sensitivity_age_torretta.csv"),
           row.names = FALSE)
-message("\nAge meta-regression (Abeta42) with Torretta add-backs:")
+message("\nAge meta-regression (Abeta42) with Torretta reports omitted:")
 print(transform(age_tbl, slope_per_year = round(slope_per_year, 4),
                 ci_lb = round(ci_lb, 4), ci_ub = round(ci_ub, 4),
                 p_value = signif(p_value, 3), R2_percent = round(R2_percent, 1)),
@@ -371,11 +351,12 @@ for (cmp in c("iNPH_vs_HC", "iNPH_vs_AD")) {
 fn <- c(
   "Each analysis re-pools the biomarker with the same random-effects model as the primary analysis (REML, Hedges g, z-based 95% CI). Only analyses that change the set of contributing studies are listed under each biomarker.",
   "Directly reported means and SDs only: contrasts whose means and SDs were estimated from medians and interquartile ranges (Luo mean, Wan SD) are excluded.",
-  "All reports, including possible cohort overlap: adds reports from the same centre or series that were excluded from the primary analysis because participants may overlap (Jeppsson 2013 and 2016; Santangelo 2019).",
-  "Yang L 2023 and Yang F 2023 come from the same hospital, with possible overlap of iNPH cases; the primary analysis uses Yang F for shared outcomes. de Geus 2023 and 2025 come from the same biobank; the primary analysis uses the 2025 report.",
-  "Said 2022 and Torretta 2018 and 2021 report medians and ranges, so their means were estimated; the Torretta reports are added one at a time because the independence of their cohorts is unresolved.",
-  "Kamalian 2024: the comparator group consisted of biomarker-positive patients with mild cognitive impairment rather than AD dementia.",
-  "Clinical controls added to healthy controls: control groups who underwent lumbar puncture for clinical reasons (Schirinzi 2015, suspected polyneuropathy; de Geus 2025, clinically cognitively unimpaired) are added to the healthy-control comparison.",
+  "One report per centre or series: where reports from the same centre or series may share participants (Jeppsson 2013, 2016 and 2019; Santangelo 2017 and 2019; Torretta 2018 and 2021; de Geus 2023 and 2025; Yang F and Yang L 2023), only the report with the largest total sample is kept for each biomarker. The publications do not state shared participants, so all reports are in the primary analysis.",
+  "Said 2022 and Torretta 2018 and 2021 omitted: these reports give medians and ranges, so their means were estimated from the range.",
+  "Kamalian 2024 omitted: its AD comparator was biomarker-positive mild cognitive impairment due to AD rather than AD dementia, and its healthy controls had higher NfL than its iNPH patients.",
+  "Seppälä 2012 omitted: its AD and iNPH groups are separate classifications of one ventricular-CSF cohort, and at least one patient met both diagnoses (Table 3 footnote).",
+  "Clinical control groups omitted: removes healthy-control arms made up of clinical patients without neurodegeneration (Schirinzi 2015, suspected polyneuropathy; de Geus 2023 and 2025, cognitively unimpaired neurology patients; Pyykkö 2014, patients investigated for NPH without iNPH).",
+  "Lumbar CSF only: omits contrasts measured in ventricular or biopsy-matched CSF, where any are in the primary analysis.",
   "Studies with both a healthy-control and an AD arm: restricted to studies contributing both comparisons for the biomarker, so the two pooled estimates come from the same studies.",
   "AD comparisons with CSF-based AD diagnosis omitted: excludes the AD comparisons of studies in which CSF biomarkers explicitly contributed to the AD diagnosis (study-characteristics coding), to address incorporation bias.",
   "Jurjevic 2017 AD comparison omitted: its comparator group was patients with possible iNPH and AD features, identified clinically or by an AD-pattern CSF profile.",

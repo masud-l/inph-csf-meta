@@ -32,7 +32,8 @@
 #
 # Outputs
 # -------
-# output/figures/funnel_<biomarker>_<comparison>.{pdf,tiff}   (supplementary funnel plots)
+# output/figures/funnel_<biomarker>_<comparison>.{pdf,tiff}   (Abeta42, p-tau181, total tau)
+# output/figures/composite/Supplementary_Figure_S10_funnel.{pdf,tiff}
 # output/tables/pb_egger.csv
 #
 # Run order
@@ -67,9 +68,16 @@ smd_results <- readRDS(file.path(PATHS$tables, "smd_results.rds"))
 # one comparison are worth listing; others are reported as "not assessable".
 PB_BIOMARKERS <- c("AB42", "pTau181", "tTau")
 
+# Funnel plots for Supplementary Figure S10 (revision, 26 Nov 2026): the
+# three biomarkers with k >= 10 in both comparisons. Remove a biomarker here
+# to drop its funnel; the Egger tests (pb_egger.csv) are not affected.
+FUNNEL_BIOMARKERS <- c("AB42", "pTau181", "tTau")
+FUNNEL_LETTERS    <- LETTERS[1:6]   # S10 panel order: row = biomarker
+
 # ---- Run funnels + Egger across the six biomarker x comparison cells --------
 message("Publication-bias assessment (k >= ", PB_MIN_K, ") ...")
 egger_rows <- list()
+s10_panels <- list()
 
 for (bm in PB_BIOMARKERS) {
   for (cmp in c("iNPH_vs_HC", "iNPH_vs_AD")) {
@@ -86,13 +94,26 @@ for (bm in PB_BIOMARKERS) {
     # Egger's test (records a non-testable row if k < PB_MIN_K).
     egger_rows[[key]] <- egger_test(r, bm_lab, cmp_lab)
 
-    # Funnel plot (skipped internally if k < PB_MIN_K). The header uses the
-    # comparison's accent colour, matching the forest and LOO figures.
-    funnel_bist(r$fit, bm_lab, cmp_lab,
-                file = sprintf("funnel_%s_%s", bm, cmp),
-                header_color = cs$color)
+    # Funnel plot for FUNNEL_BIOMARKERS (skipped internally if k < PB_MIN_K).
+    # The header uses the comparison's accent colour, matching the forest
+    # and LOO figures.
+    if (bm %in% FUNNEL_BIOMARKERS) {
+      funnel_bist(r$fit, bm_lab, cmp_lab,
+                  file = sprintf("funnel_%s_%s", bm, cmp),
+                  header_color = cs$color)
+      i <- length(s10_panels) + 1
+      s10_panels[[i]] <- list(fit = r$fit,
+                              title = paste0(FUNNEL_LETTERS[i], ". ", bm_lab),
+                              comparison = cmp_lab, color = cs$color)
+    }
   }
 }
+
+# ---- Supplementary Figure S10: funnel plots -------------------------------
+# Rows: Abeta42, p-tau181, total tau; columns: iNPH vs HC (left), iNPH vs AD (right).
+funnel_composite(s10_panels, file = "Supplementary_Figure_S10_funnel",
+                 dir = file.path(PATHS$figures, "composite"),
+                 panel_height = 2.9)   # 3 rows = 8.7 in, within the 9.6 in page limit
 
 # ---- Egger's results table --------------------------------------------------
 egger <- do.call(rbind, egger_rows)
@@ -114,5 +135,6 @@ print(egger[, c("biomarker", "comparison", "k", "mod_egger_p", "egger_p",
 n_test <- sum(egger$testable)
 message("\n08_publication_bias.R complete: ", n_test,
         " analyses had k >= ", PB_MIN_K, " and were assessed.")
-message("  funnels  -> output/figures/funnel_*.{pdf,tiff}")
+message("  funnels  -> output/figures/funnel_*.{pdf,tiff} (Abeta42, p-tau181, total tau)")
+message("  S10      -> output/figures/composite/Supplementary_Figure_S10_funnel.{pdf,tiff}")
 message("  Egger's  -> output/tables/pb_egger.csv")

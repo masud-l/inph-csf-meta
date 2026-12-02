@@ -27,3 +27,22 @@ output/figures/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# working copies and backups - not for release
+*- Copy.*
+*_BEFORE_PI.R
+output/logs/
+.Rhistory
+.Rproj.user/
+~$*
+
+cd /f/Rprojects/inph-csf-meta
+cat >> .gitignore << 'EOF'
+
+# working copies and backups - not for release
+*- Copy.*
+*_BEFORE_PI.R
+output/logs/
+.Rhistory
+.Rproj.user/
+~$*

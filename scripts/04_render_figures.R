@@ -106,7 +106,7 @@ for (bm in unique(dr$per_study$biomarker)) {
 message("\nRendering SROC plots ...")
 for (bm in c("ab42", "p-tau181")) {
   r <- dr$reitsma[[bm]]
-  if (!is.null(r) && isTRUE(r$boundary))
+  if (!is.null(r) && isTRUE(r$boundary) && is.null(r$fit))
     message("  ", bm, ": no SROC curve (bivariate correlation at boundary; ",
             "univariate estimates reported).")
   if (is.null(r) || is.null(r$fit)) next
