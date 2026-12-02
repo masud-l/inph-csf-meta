@@ -1,193 +1,278 @@
 comparison,study,sheet,source_summary,revised_method,source_location,direct_mean_sd,unit,note
 iNPH_vs_HC,"Abu-Rumeileh et al., 2019",AB42,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,Table 2,0,pg/ml,
-iNPH_vs_HC,"Akiba et al., 2018",AB42,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_HC,"Arighi et al., 2019",AB42,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_HC,"Bissacco et al., 2024",AB42,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_HC,"Braun et al., 2023",AB42,Reported mean and SD,None,Table 1,1,ng/L,Outcome-specific assay n; D/E retain enrolled group counts.
-iNPH_vs_HC,"Gloeckner et al., 2008",AB42,Reported mean and SD,None,"Diagnostic-group table, arithmetic mean and SD lines",1,pg/ml,
-iNPH_vs_HC,"Jeppsson et al., 2019",AB42,Reported mean and SD,None,"Table 1, diagnoses reported separately (PMC6817981)",1,pg/ml,"Direct group means and SDs, including NfL."
-iNPH_vs_HC,"Jurjević et al., 2017",AB42,Reported mean and SD,None,Table 3,1,pg/ml,
-iNPH_vs_HC,"Kapaki et al., 2007",AB42,Reported mean and SD,None,"Table 1, footnote e",1,pg/ml,
+iNPH_vs_HC,"Akiba et al., 2018",AB42,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_HC,"Arighi et al., 2019",AB42,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_HC,"Bissacco et al., 2024",AB42,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_HC,"Braun et al., 2023",AB42,Reported mean and SD,,Table 1,1,ng/L,Outcome-specific assay n; D/E retain enrolled group counts.
+iNPH_vs_HC,"Gloeckner et al., 2008",AB42,Reported mean and SD,,"Diagnostic-group table, arithmetic mean and SD lines",1,pg/ml,
+iNPH_vs_HC,"Jeppsson et al., 2019",AB42,Reported mean and SD,,"Table 1, diagnoses reported separately (PMC6817981)",1,pg/ml,"Direct group means and SDs, including NfL."
+iNPH_vs_HC,"Jurjević et al., 2017",AB42,Reported mean and SD,,Table 3,1,pg/ml,
+iNPH_vs_HC,"Kapaki et al., 2007",AB42,Reported mean and SD,,"Table 1, footnote e",1,pg/ml,
 iNPH_vs_HC,"Kawamura et al., 2021",AB42,Reported mean/SD in both cohorts,Combine n=32 and 13 using within- and between-group variance,Table 1,1,pg/ml,
-iNPH_vs_HC,"Kim et al., 2019",AB42,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_HC,"Lim et al., 2014",AB42,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_HC,"Manniche et al., 2020",AB42,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_HC,"Mao et al., 2021",AB42,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_HC,"Miyajima et al., 2012",AB42,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_HC,"Nakajima et al., 2021",AB42,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_HC,"Santangelo et al., 2017",AB42,Reported mean and SD,None,"Table 2, mean (SD) lines",1,ng/l,
-iNPH_vs_HC,"Taghdiri et al., 2020",AB42,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_HC,"Vanninen et al., 2023",AB42,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_HC,"Wilsson et al., 2007",AB42,Reported mean and SD,None,Published biomarker comparison,1,ng/L,
-iNPH_vs_HC,"Yang F et al., 2023",AB42,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
+iNPH_vs_HC,"Kim et al., 2019",AB42,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_HC,"Lim et al., 2014",AB42,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_HC,"Manniche et al., 2020",AB42,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_HC,"Mao et al., 2021",AB42,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_HC,"Miyajima et al., 2012",AB42,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_HC,"Nakajima et al., 2021",AB42,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_HC,"Santangelo et al., 2017",AB42,Reported mean and SD,,"Table 2, mean (SD) lines",1,ng/l,
+iNPH_vs_HC,"Taghdiri et al., 2020",AB42,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_HC,"Vanninen et al., 2023",AB42,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_HC,"Wilsson et al., 2007",AB42,Reported mean and SD,,Published biomarker comparison,1,ng/L,
+iNPH_vs_HC,"Yang F et al., 2023",AB42,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
 iNPH_vs_HC,"Abu-Rumeileh et al., 2019",AB40,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,Table 2,0,pg/ml,
-iNPH_vs_HC,"Gloeckner et al., 2008",AB40,Reported mean and SD,None,"Diagnostic-group table, arithmetic mean and SD lines",1,pg/ml,
-iNPH_vs_HC,"Jeppsson et al., 2019",AB40,Reported mean and SD,None,"Table 1, diagnoses reported separately (PMC6817981)",1,pg/ml,"Direct group means and SDs, including NfL."
-iNPH_vs_HC,"Kim et al., 2019",AB40,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_HC,"Jeppsson et al., 2019",AB38,Reported mean and SD,None,"Table 1, diagnoses reported separately (PMC6817981)",1,pg/ml,"Direct group means and SDs, including NfL."
+iNPH_vs_HC,"Gloeckner et al., 2008",AB40,Reported mean and SD,,"Diagnostic-group table, arithmetic mean and SD lines",1,pg/ml,
+iNPH_vs_HC,"Jeppsson et al., 2019",AB40,Reported mean and SD,,"Table 1, diagnoses reported separately (PMC6817981)",1,pg/ml,"Direct group means and SDs, including NfL."
+iNPH_vs_HC,"Kim et al., 2019",AB40,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_HC,"Jeppsson et al., 2019",AB38,Reported mean and SD,,"Table 1, diagnoses reported separately (PMC6817981)",1,pg/ml,"Direct group means and SDs, including NfL."
 iNPH_vs_HC,"Abu-Rumeileh et al., 2019",tTau,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,Table 2,0,pg/ml,
-iNPH_vs_HC,"Arighi et al., 2019",tTau,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_HC,"Bissacco et al., 2024",tTau,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_HC,"Braun et al., 2023",tTau,Reported mean and SD,None,Table 1,1,ng/L,Outcome-specific assay n; D/E retain enrolled group counts.
-iNPH_vs_HC,"Gloeckner et al., 2008",tTau,Reported mean and SD,None,"Diagnostic-group table, arithmetic mean and SD lines",1,pg/ml,
-iNPH_vs_HC,"Jeppsson et al., 2019",tTau,Reported mean and SD,None,"Table 1, diagnoses reported separately (PMC6817981)",1,pg/ml,"Direct group means and SDs, including NfL."
+iNPH_vs_HC,"Arighi et al., 2019",tTau,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_HC,"Bissacco et al., 2024",tTau,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_HC,"Braun et al., 2023",tTau,Reported mean and SD,,Table 1,1,ng/L,Outcome-specific assay n; D/E retain enrolled group counts.
+iNPH_vs_HC,"Gloeckner et al., 2008",tTau,Reported mean and SD,,"Diagnostic-group table, arithmetic mean and SD lines",1,pg/ml,
+iNPH_vs_HC,"Jeppsson et al., 2019",tTau,Reported mean and SD,,"Table 1, diagnoses reported separately (PMC6817981)",1,pg/ml,"Direct group means and SDs, including NfL."
 iNPH_vs_HC,"Kapaki et al., 2007",tTau,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,Table 1,0,pg/ml,
 iNPH_vs_HC,"Kawamura et al., 2021",tTau,Reported mean/SD in both cohorts,Combine n=32 and 13 using within- and between-group variance,Table 1,1,pg/ml,
-iNPH_vs_HC,"Kim et al., 2019",tTau,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_HC,"Lim et al., 2014",tTau,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_HC,"Manniche et al., 2020",tTau,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_HC,"Mao et al., 2021",tTau,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_HC,"Miyajima et al., 2012",tTau,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_HC,"Nakajima et al., 2021",tTau,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_HC,"Santangelo et al., 2017",tTau,Reported mean and SD,None,"Table 2, mean (SD) lines",1,ng/l,
-iNPH_vs_HC,"Taghdiri et al., 2020",tTau,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_HC,"Vanninen et al., 2023",tTau,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_HC,"Wilsson et al., 2007",tTau,Reported mean and SD,None,Published biomarker comparison,1,ng/L,
-iNPH_vs_HC,"Yang F et al., 2023",tTau,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
+iNPH_vs_HC,"Kim et al., 2019",tTau,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_HC,"Lim et al., 2014",tTau,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_HC,"Manniche et al., 2020",tTau,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_HC,"Mao et al., 2021",tTau,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_HC,"Miyajima et al., 2012",tTau,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_HC,"Nakajima et al., 2021",tTau,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_HC,"Santangelo et al., 2017",tTau,Reported mean and SD,,"Table 2, mean (SD) lines",1,ng/l,
+iNPH_vs_HC,"Taghdiri et al., 2020",tTau,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_HC,"Vanninen et al., 2023",tTau,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_HC,"Wilsson et al., 2007",tTau,Reported mean and SD,,Published biomarker comparison,1,ng/L,
+iNPH_vs_HC,"Yang F et al., 2023",tTau,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
 iNPH_vs_HC,"Abu-Rumeileh et al., 2019",pTau181,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,Table 2,0,pg/ml,
-iNPH_vs_HC,"Akiba et al., 2018",pTau181,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_HC,"Arighi et al., 2019",pTau181,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_HC,"Bissacco et al., 2024",pTau181,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_HC,"Jeppsson et al., 2019",pTau181,Reported mean and SD,None,"Table 1, diagnoses reported separately (PMC6817981)",1,pg/ml,"Direct group means and SDs, including NfL."
-iNPH_vs_HC,"Jurjević et al., 2017",pTau181,Reported mean and SD,None,Table 3,1,pg/ml,
-iNPH_vs_HC,"Kamalian et al., 2024",pTau181,Reported mean and SD,None,Table 1,1,pg/ml,
+iNPH_vs_HC,"Akiba et al., 2018",pTau181,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_HC,"Arighi et al., 2019",pTau181,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_HC,"Bissacco et al., 2024",pTau181,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_HC,"Jeppsson et al., 2019",pTau181,Reported mean and SD,,"Table 1, diagnoses reported separately (PMC6817981)",1,pg/ml,"Direct group means and SDs, including NfL."
+iNPH_vs_HC,"Jurjević et al., 2017",pTau181,Reported mean and SD,,Table 3,1,pg/ml,
+iNPH_vs_HC,"Kamalian et al., 2024",pTau181,Reported mean and SD,,Table 1,1,pg/ml,
 iNPH_vs_HC,"Kapaki et al., 2007",pTau181,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,Table 1,0,pg/ml,
 iNPH_vs_HC,"Kawamura et al., 2021",pTau181,Reported mean/SD in both cohorts,Combine n=32 and 13 using within- and between-group variance,Table 1,1,pg/ml,
-iNPH_vs_HC,"Kim et al., 2019",pTau181,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_HC,"Lim et al., 2014",pTau181,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_HC,"Manniche et al., 2020",pTau181,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_HC,"Mao et al., 2021",pTau181,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_HC,"Miyajima et al., 2012",pTau181,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_HC,"Nakajima et al., 2021",pTau181,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_HC,"Santangelo et al., 2017",pTau181,Reported mean and SD,None,"Table 2, mean (SD) lines",1,ng/l,
-iNPH_vs_HC,"Taghdiri et al., 2020",pTau181,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_HC,"Vanninen et al., 2023",pTau181,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_HC,"Wilsson et al., 2007",pTau181,Reported mean and SD,None,Published biomarker comparison,1,ng/L,
-iNPH_vs_HC,"Yang F et al., 2023",pTau181,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_HC,"Miyajima et al., 2012",sAPP,Reported mean and SD,None,Published biomarker comparison,1,ng/ml,
-iNPH_vs_HC,"Jeppsson et al., 2019",sAPPalpha,Reported mean and SD,None,"Table 1, diagnoses reported separately (PMC6817981)",1,pg/ml,"Direct group means and SDs, including NfL."
-iNPH_vs_HC,"Jurjević et al., 2017",sAPPalpha,Reported mean and SD,None,Table 3,1,pg/ml,
-iNPH_vs_HC,"Miyajima et al., 2012",sAPPalpha,Reported mean and SD,None,Published biomarker comparison,1,ng/ml,
-iNPH_vs_HC,"Jeppsson et al., 2019",sAPPbeta,Reported mean and SD,None,"Table 1, diagnoses reported separately (PMC6817981)",1,pg/ml,"Direct group means and SDs, including NfL."
-iNPH_vs_HC,"Miyajima et al., 2012",sAPPbeta,Reported mean and SD,None,Published biomarker comparison,1,ng/ml,
-iNPH_vs_HC,"Jeppsson et al., 2019",NFL,Reported mean and SD,None,"Table 1, diagnoses reported separately (PMC6817981)",1,pg/ml,"Direct group means and SDs, including NfL."
-iNPH_vs_HC,"Manniche et al., 2020",NFL,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_HC,"Wilsson et al., 2007",NFL,Reported mean and SD,None,Published biomarker comparison,1,ng/L,
-iNPH_vs_HC,"Yang L et al., 2023",NFL,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
+iNPH_vs_HC,"Kim et al., 2019",pTau181,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_HC,"Lim et al., 2014",pTau181,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_HC,"Manniche et al., 2020",pTau181,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_HC,"Mao et al., 2021",pTau181,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_HC,"Miyajima et al., 2012",pTau181,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_HC,"Nakajima et al., 2021",pTau181,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_HC,"Santangelo et al., 2017",pTau181,Reported mean and SD,,"Table 2, mean (SD) lines",1,ng/l,
+iNPH_vs_HC,"Taghdiri et al., 2020",pTau181,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_HC,"Vanninen et al., 2023",pTau181,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_HC,"Wilsson et al., 2007",pTau181,Reported mean and SD,,Published biomarker comparison,1,ng/L,
+iNPH_vs_HC,"Yang F et al., 2023",pTau181,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_HC,"Miyajima et al., 2012",sAPP,Reported mean and SD,,Published biomarker comparison,1,ng/ml,
+iNPH_vs_HC,"Jeppsson et al., 2019",sAPPalpha,Reported mean and SD,,"Table 1, diagnoses reported separately (PMC6817981)",1,pg/ml,"Direct group means and SDs, including NfL."
+iNPH_vs_HC,"Jurjević et al., 2017",sAPPalpha,Reported mean and SD,,Table 3,1,pg/ml,
+iNPH_vs_HC,"Miyajima et al., 2012",sAPPalpha,Reported mean and SD,,Published biomarker comparison,1,ng/ml,
+iNPH_vs_HC,"Jeppsson et al., 2019",sAPPbeta,Reported mean and SD,,"Table 1, diagnoses reported separately (PMC6817981)",1,pg/ml,"Direct group means and SDs, including NfL."
+iNPH_vs_HC,"Miyajima et al., 2012",sAPPbeta,Reported mean and SD,,Published biomarker comparison,1,ng/ml,
+iNPH_vs_HC,"Jeppsson et al., 2019",NFL,Reported mean and SD,,"Table 1, diagnoses reported separately (PMC6817981)",1,pg/ml,"Direct group means and SDs, including NfL."
+iNPH_vs_HC,"Manniche et al., 2020",NFL,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_HC,"Wilsson et al., 2007",NFL,Reported mean and SD,,Published biomarker comparison,1,ng/L,
+iNPH_vs_HC,"Yang L et al., 2023",NFL,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
 iNPH_vs_HC,"Abu-Rumeileh et al., 2019",NFL,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,Table 2,0,pg/ml,HC row filed under Sulfatide in v1. Source identifies NfL.
-iNPH_vs_HC,"Kamalian et al., 2024",NFL,Reported mean and SD,None,Table 1,1,pg/ml,HC row filed under Sulfatide in v1. Source identifies NfL.
-iNPH_vs_HC,"Jeppsson et al., 2019",MCP-1,Reported mean and SD,None,"Table 1, diagnoses reported separately (PMC6817981)",1,pg/ml,"Direct group means and SDs, including NfL."
+iNPH_vs_HC,"Kamalian et al., 2024",NFL,Reported mean and SD,,Table 1,1,pg/ml,HC row filed under Sulfatide in v1. Source identifies NfL.
+iNPH_vs_HC,"Jeppsson et al., 2019",MCP-1,Reported mean and SD,,"Table 1, diagnoses reported separately (PMC6817981)",1,pg/ml,"Direct group means and SDs, including NfL."
 iNPH_vs_HC,"Jeppsson et al., 2013",IL-8,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,Table 2 lumbar CSF,0,,
-iNPH_vs_HC,"Lolansen et al., 2021",IL-8,Reported mean and SD,None,Published biomarker comparison,1,NPX (log2),
+iNPH_vs_HC,"Lolansen et al., 2021",IL-8,Reported mean and SD,,Published biomarker comparison,1,NPX (log2),
 iNPH_vs_HC,"Jeppsson et al., 2013",MBP,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,Table 2 lumbar CSF,0,,
 iNPH_vs_HC,"Jeppsson et al., 2016",YKL-40,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,Table 3,0,ng/mL,
-iNPH_vs_HC,"Manniche et al., 2020",YKL-40,Reported mean and SD,None,Published biomarker comparison,1,ng/ml,
-iNPH_vs_HC,"Wilsson et al., 2007",Sulfatide,Reported mean and SD,None,Published biomarker comparison,1,nmol/L,
+iNPH_vs_HC,"Manniche et al., 2020",YKL-40,Reported mean and SD,,Published biomarker comparison,1,ng/ml,
+iNPH_vs_HC,"Wilsson et al., 2007",Sulfatide,Reported mean and SD,,Published biomarker comparison,1,nmol/L,
 iNPH_vs_HC,"Kawamura et al., 2021",AB oligomers,Reported mean/SD in both cohorts,Combine n=32 and 13 using within- and between-group variance,Table 1,1,pM,
 iNPH_vs_HC,"Abu-Rumeileh et al., 2019",AB42 by AB40,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,Table 2,0,unitless, Source quartiles are ratio ×10; output is fractional.
-iNPH_vs_HC,"Gloeckner et al., 2008",AB42 by AB40,Reported mean and SD,None,"Diagnostic-group table, arithmetic mean and SD lines",1,unitless,
-iNPH_vs_HC,"Kamalian et al., 2024",AB42 by AB40,Reported mean and SD,None,Table 1,1,unitless,
-iNPH_vs_HC,"Kim et al., 2019",AB42 by AB40,Reported mean and SD,None,Published biomarker comparison,1,unitless,
+iNPH_vs_HC,"Gloeckner et al., 2008",AB42 by AB40,Reported mean and SD,,"Diagnostic-group table, arithmetic mean and SD lines",1,unitless,
+iNPH_vs_HC,"Kamalian et al., 2024",AB42 by AB40,Reported mean and SD,,Table 1,1,unitless,
+iNPH_vs_HC,"Kim et al., 2019",AB42 by AB40,Reported mean and SD,,Published biomarker comparison,1,unitless,
 iNPH_vs_HC,"Kapaki et al., 2007",tTau by AB42,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,Table 1,0,unitless,
-iNPH_vs_HC,"Mao et al., 2021",tTau by AB42,Reported mean and SD,None,Published biomarker comparison,1,unitless,
+iNPH_vs_HC,"Mao et al., 2021",tTau by AB42,Reported mean and SD,,Published biomarker comparison,1,unitless,
 iNPH_vs_HC,"Kapaki et al., 2007",pTau by AB42,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,Table 1,0,unitless,
 iNPH_vs_HC,"Kawamura et al., 2021",pTau by AB42,Reported mean/SD in both cohorts,Combine n=32 and 13 using within- and between-group variance,Table 1,1,unitless,
 iNPH_vs_AD,"Abu-Rumeileh et al., 2019",AB42,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,Table 2,0,pg/ml,
-iNPH_vs_AD,"Akiba et al., 2018",AB42,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"Arighi et al., 2019",AB42,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"Braun et al., 2023",AB42,Reported mean and SD,None,Table 1,1,ng/L,Outcome-specific assay n; D/E retain enrolled group counts.
-iNPH_vs_AD,"Gloeckner et al., 2008",AB42,Reported mean and SD,None,"Diagnostic-group table, arithmetic mean and SD lines",1,pg/ml,
-iNPH_vs_AD,"Hoshi et al., 2021",AB42,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"Jeppsson et al., 2019",AB42,Reported mean and SD,None,"Table 1, diagnoses reported separately (PMC6817981)",1,pg/ml,"Direct group means and SDs, including NfL."
-iNPH_vs_AD,"Jurjević et al., 2017",AB42,Reported mean and SD,None,Table 2,1,pg/ml,
-iNPH_vs_AD,"Kapaki et al., 2007",AB42,Reported mean and SD,None,"Table 1, footnote e",1,pg/ml,
+iNPH_vs_AD,"Akiba et al., 2018",AB42,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Arighi et al., 2019",AB42,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Braun et al., 2023",AB42,Reported mean and SD,,Table 1,1,ng/L,Outcome-specific assay n; D/E retain enrolled group counts.
+iNPH_vs_AD,"Gloeckner et al., 2008",AB42,Reported mean and SD,,"Diagnostic-group table, arithmetic mean and SD lines",1,pg/ml,
+iNPH_vs_AD,"Hoshi et al., 2021",AB42,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Jeppsson et al., 2019",AB42,Reported mean and SD,,"Table 1, diagnoses reported separately (PMC6817981)",1,pg/ml,"Direct group means and SDs, including NfL."
+iNPH_vs_AD,"Jurjević et al., 2017",AB42,Reported mean and SD,,Table 2,1,pg/ml,
+iNPH_vs_AD,"Kapaki et al., 2007",AB42,Reported mean and SD,,"Table 1, footnote e",1,pg/ml,
 iNPH_vs_AD,"Kawamura et al., 2021",AB42,Reported mean/SD in both cohorts,Combine n=32 and 13 using within- and between-group variance,Table 1,1,pg/ml,
-iNPH_vs_AD,"Kim et al., 2019",AB42,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"Lim et al., 2014",AB42,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"Manniche et al., 2020",AB42,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"Mao et al., 2021",AB42,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"Mazzeo et al., 2022",AB42,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"Miyajima et al., 2012",AB42,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"Nakajima et al., 2021",AB42,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"Santangelo et al., 2017",AB42,Reported mean and SD,None,"Table 2, mean (SD) lines",1,ng/l,
-iNPH_vs_AD,"Schirinzi et al., 2015",AB42,Reported mean and SD,None,Figure 1A (p. 3),1,pg/ml,
-iNPH_vs_AD,"Taghdiri et al., 2020",AB42,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"Tsai et al., 2015",AB42,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"Vanninen et al., 2023",AB42,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Kim et al., 2019",AB42,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Lim et al., 2014",AB42,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Manniche et al., 2020",AB42,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Mao et al., 2021",AB42,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Mazzeo et al., 2022",AB42,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Miyajima et al., 2012",AB42,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Nakajima et al., 2021",AB42,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Santangelo et al., 2017",AB42,Reported mean and SD,,"Table 2, mean (SD) lines",1,ng/l,
+iNPH_vs_AD,"Schirinzi et al., 2015",AB42,Reported mean and SD,,Figure 1A (p. 3),1,pg/ml,
+iNPH_vs_AD,"Taghdiri et al., 2020",AB42,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Tsai et al., 2015",AB42,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Vanninen et al., 2023",AB42,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
 iNPH_vs_AD,"Abu-Rumeileh et al., 2019",AB40,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,Table 2,0,pg/ml,
-iNPH_vs_AD,"Gloeckner et al., 2008",AB40,Reported mean and SD,None,"Diagnostic-group table, arithmetic mean and SD lines",1,pg/ml,
-iNPH_vs_AD,"Hoshi et al., 2021",AB40,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"Jeppsson et al., 2019",AB40,Reported mean and SD,None,"Table 1, diagnoses reported separately (PMC6817981)",1,pg/ml,"Direct group means and SDs, including NfL."
-iNPH_vs_AD,"Kim et al., 2019",AB40,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"Jeppsson et al., 2019",AB38,Reported mean and SD,None,"Table 1, diagnoses reported separately (PMC6817981)",1,pg/ml,"Direct group means and SDs, including NfL."
+iNPH_vs_AD,"Gloeckner et al., 2008",AB40,Reported mean and SD,,"Diagnostic-group table, arithmetic mean and SD lines",1,pg/ml,
+iNPH_vs_AD,"Hoshi et al., 2021",AB40,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Jeppsson et al., 2019",AB40,Reported mean and SD,,"Table 1, diagnoses reported separately (PMC6817981)",1,pg/ml,"Direct group means and SDs, including NfL."
+iNPH_vs_AD,"Kim et al., 2019",AB40,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Jeppsson et al., 2019",AB38,Reported mean and SD,,"Table 1, diagnoses reported separately (PMC6817981)",1,pg/ml,"Direct group means and SDs, including NfL."
 iNPH_vs_AD,"Abu-Rumeileh et al., 2019",tTau,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,Table 2,0,pg/ml,
-iNPH_vs_AD,"Arighi et al., 2019",tTau,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"Braun et al., 2023",tTau,Reported mean and SD,None,Table 1,1,ng/L,Outcome-specific assay n; D/E retain enrolled group counts.
-iNPH_vs_AD,"de Geus et al., 2025",tTau,Reported mean and SD,None,Published biomarker comparison,1,_,
-iNPH_vs_AD,"Gloeckner et al., 2008",tTau,Reported mean and SD,None,"Diagnostic-group table, arithmetic mean and SD lines",1,pg/ml,
-iNPH_vs_AD,"Hoshi et al., 2021",tTau,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"Jeppsson et al., 2019",tTau,Reported mean and SD,None,"Table 1, diagnoses reported separately (PMC6817981)",1,pg/ml,"Direct group means and SDs, including NfL."
+iNPH_vs_AD,"Arighi et al., 2019",tTau,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Braun et al., 2023",tTau,Reported mean and SD,,Table 1,1,ng/L,Outcome-specific assay n; D/E retain enrolled group counts.
+iNPH_vs_AD,"de Geus et al., 2025",tTau,Reported mean and SD,,Published biomarker comparison,1,_,
+iNPH_vs_AD,"Gloeckner et al., 2008",tTau,Reported mean and SD,,"Diagnostic-group table, arithmetic mean and SD lines",1,pg/ml,
+iNPH_vs_AD,"Hoshi et al., 2021",tTau,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Jeppsson et al., 2019",tTau,Reported mean and SD,,"Table 1, diagnoses reported separately (PMC6817981)",1,pg/ml,"Direct group means and SDs, including NfL."
 iNPH_vs_AD,"Jingami et al., 2015",tTau,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,Table 1 (published 2015),0,pg/ml,
 iNPH_vs_AD,"Kapaki et al., 2007",tTau,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,Table 1,0,pg/ml,
 iNPH_vs_AD,"Kawamura et al., 2021",tTau,Reported mean/SD in both cohorts,Combine n=32 and 13 using within- and between-group variance,Table 1,1,pg/ml,
-iNPH_vs_AD,"Kim et al., 2019",tTau,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"Lim et al., 2014",tTau,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"Manniche et al., 2020",tTau,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"Mao et al., 2021",tTau,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"Mazzeo et al., 2022",tTau,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"Miyajima et al., 2012",tTau,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"Nakajima et al., 2021",tTau,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"Santangelo et al., 2017",tTau,Reported mean and SD,None,"Table 2, mean (SD) lines",1,ng/l,
-iNPH_vs_AD,"Schirinzi et al., 2015",tTau,Reported mean and SD,None,Figure 1A (p. 3),1,pg/ml,
-iNPH_vs_AD,"Taghdiri et al., 2020",tTau,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"Tsai et al., 2015",tTau,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"Vanninen et al., 2023",tTau,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Kim et al., 2019",tTau,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Lim et al., 2014",tTau,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Manniche et al., 2020",tTau,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Mao et al., 2021",tTau,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Mazzeo et al., 2022",tTau,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Miyajima et al., 2012",tTau,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Nakajima et al., 2021",tTau,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Santangelo et al., 2017",tTau,Reported mean and SD,,"Table 2, mean (SD) lines",1,ng/l,
+iNPH_vs_AD,"Schirinzi et al., 2015",tTau,Reported mean and SD,,Figure 1A (p. 3),1,pg/ml,
+iNPH_vs_AD,"Taghdiri et al., 2020",tTau,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Tsai et al., 2015",tTau,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Vanninen et al., 2023",tTau,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
 iNPH_vs_AD,"Abu-Rumeileh et al., 2019",pTau181,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,Table 2,0,pg/ml,
-iNPH_vs_AD,"Akiba et al., 2018",pTau181,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"Arighi et al., 2019",pTau181,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"de Geus et al., 2025",pTau181,Reported mean and SD,None,Published biomarker comparison,1,_,
-iNPH_vs_AD,"Hoshi et al., 2021",pTau181,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"Jeppsson et al., 2019",pTau181,Reported mean and SD,None,"Table 1, diagnoses reported separately (PMC6817981)",1,pg/ml,"Direct group means and SDs, including NfL."
+iNPH_vs_AD,"Akiba et al., 2018",pTau181,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Arighi et al., 2019",pTau181,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"de Geus et al., 2025",pTau181,Reported mean and SD,,Published biomarker comparison,1,_,
+iNPH_vs_AD,"Hoshi et al., 2021",pTau181,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Jeppsson et al., 2019",pTau181,Reported mean and SD,,"Table 1, diagnoses reported separately (PMC6817981)",1,pg/ml,"Direct group means and SDs, including NfL."
 iNPH_vs_AD,"Jingami et al., 2015",pTau181,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,Table 1 (published 2015),0,pg/ml,
-iNPH_vs_AD,"Jurjević et al., 2017",pTau181,Reported mean and SD,None,Table 2,1,pg/ml,
+iNPH_vs_AD,"Jurjević et al., 2017",pTau181,Reported mean and SD,,Table 2,1,pg/ml,
 iNPH_vs_AD,"Kapaki et al., 2007",pTau181,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,Table 1,0,pg/ml,
 iNPH_vs_AD,"Kawamura et al., 2021",pTau181,Reported mean/SD in both cohorts,Combine n=32 and 13 using within- and between-group variance,Table 1,1,pg/ml,
-iNPH_vs_AD,"Kim et al., 2019",pTau181,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"Lim et al., 2014",pTau181,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"Manniche et al., 2020",pTau181,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"Mao et al., 2021",pTau181,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"Mazzeo et al., 2022",pTau181,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"Miyajima et al., 2012",pTau181,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"Nakajima et al., 2021",pTau181,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"Santangelo et al., 2017",pTau181,Reported mean and SD,None,"Table 2, mean (SD) lines",1,ng/l,
-iNPH_vs_AD,"Schirinzi et al., 2015",pTau181,Reported mean and SD,None,Figure 1A (p. 3),1,pg/ml,
-iNPH_vs_AD,"Taghdiri et al., 2020",pTau181,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"Tsai et al., 2015",pTau181,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"Vanninen et al., 2023",pTau181,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"Miyajima et al., 2012",sAPP,Reported mean and SD,None,Published biomarker comparison,1,ng/ml,
+iNPH_vs_AD,"Kim et al., 2019",pTau181,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Lim et al., 2014",pTau181,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Manniche et al., 2020",pTau181,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Mao et al., 2021",pTau181,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Mazzeo et al., 2022",pTau181,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Miyajima et al., 2012",pTau181,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Nakajima et al., 2021",pTau181,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Santangelo et al., 2017",pTau181,Reported mean and SD,,"Table 2, mean (SD) lines",1,ng/l,
+iNPH_vs_AD,"Schirinzi et al., 2015",pTau181,Reported mean and SD,,Figure 1A (p. 3),1,pg/ml,
+iNPH_vs_AD,"Taghdiri et al., 2020",pTau181,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Tsai et al., 2015",pTau181,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Vanninen et al., 2023",pTau181,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Miyajima et al., 2012",sAPP,Reported mean and SD,,Published biomarker comparison,1,ng/ml,
 iNPH_vs_AD,"Kapaki et al., 2007",tTau by AB42,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,Table 1,0,unitless,
-iNPH_vs_AD,"Mao et al., 2021",tTau by AB42,Reported mean and SD,None,Published biomarker comparison,1,unitless,
+iNPH_vs_AD,"Mao et al., 2021",tTau by AB42,Reported mean and SD,,Published biomarker comparison,1,unitless,
 iNPH_vs_AD,"Santangelo et al., 2019",tTau by AB42,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,Table 2,0,unitless,
 iNPH_vs_AD,"Abu-Rumeileh et al., 2019",AB42 by AB40,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,Table 2,0,unitless, Source quartiles are ratio ×10; output is fractional.
-iNPH_vs_AD,"de Geus et al., 2025",AB42 by AB40,Reported mean and SD,None,Published biomarker comparison,1,unitless,
-iNPH_vs_AD,"Gloeckner et al., 2008",AB42 by AB40,Reported mean and SD,None,"Diagnostic-group table, arithmetic mean and SD lines",1,unitless,
+iNPH_vs_AD,"de Geus et al., 2025",AB42 by AB40,Reported mean and SD,,Published biomarker comparison,1,unitless,
+iNPH_vs_AD,"Gloeckner et al., 2008",AB42 by AB40,Reported mean and SD,,"Diagnostic-group table, arithmetic mean and SD lines",1,unitless,
 iNPH_vs_AD,"Jingami et al., 2015",AB42 by AB40,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,Table 1 (published 2015),0,unitless,
-iNPH_vs_AD,"Kim et al., 2019",AB42 by AB40,Reported mean and SD,None,Published biomarker comparison,1,unitless,
-iNPH_vs_AD,"Mazzeo et al., 2022",AB42 by AB40,Reported mean and SD,None,Published biomarker comparison,1,unitless,
-iNPH_vs_AD,"Jeppsson et al., 2019",sAPPalpha,Reported mean and SD,None,"Table 1, diagnoses reported separately (PMC6817981)",1,pg/ml,"Direct group means and SDs, including NfL."
-iNPH_vs_AD,"Jurjević et al., 2017",sAPPalpha,Reported mean and SD,None,Table 2,1,pg/ml,
-iNPH_vs_AD,"Miyajima et al., 2012",sAPPalpha,Reported mean and SD,None,Published biomarker comparison,1,ng/ml,
-iNPH_vs_AD,"Jeppsson et al., 2019",sAPPbeta,Reported mean and SD,None,"Table 1, diagnoses reported separately (PMC6817981)",1,pg/ml,"Direct group means and SDs, including NfL."
-iNPH_vs_AD,"Miyajima et al., 2012",sAPPbeta,Reported mean and SD,None,Published biomarker comparison,1,ng/ml,
-iNPH_vs_AD,"Jeppsson et al., 2019",NFL,Reported mean and SD,None,"Table 1, diagnoses reported separately (PMC6817981)",1,pg/ml,"Direct group means and SDs, including NfL."
-iNPH_vs_AD,"Manniche et al., 2020",NFL,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
-iNPH_vs_AD,"Mao et al., 2021",NFL,Reported mean and SD,None,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Kim et al., 2019",AB42 by AB40,Reported mean and SD,,Published biomarker comparison,1,unitless,
+iNPH_vs_AD,"Mazzeo et al., 2022",AB42 by AB40,Reported mean and SD,,Published biomarker comparison,1,unitless,
+iNPH_vs_AD,"Jeppsson et al., 2019",sAPPalpha,Reported mean and SD,,"Table 1, diagnoses reported separately (PMC6817981)",1,pg/ml,"Direct group means and SDs, including NfL."
+iNPH_vs_AD,"Jurjević et al., 2017",sAPPalpha,Reported mean and SD,,Table 2,1,pg/ml,
+iNPH_vs_AD,"Miyajima et al., 2012",sAPPalpha,Reported mean and SD,,Published biomarker comparison,1,ng/ml,
+iNPH_vs_AD,"Jeppsson et al., 2019",sAPPbeta,Reported mean and SD,,"Table 1, diagnoses reported separately (PMC6817981)",1,pg/ml,"Direct group means and SDs, including NfL."
+iNPH_vs_AD,"Miyajima et al., 2012",sAPPbeta,Reported mean and SD,,Published biomarker comparison,1,ng/ml,
+iNPH_vs_AD,"Jeppsson et al., 2019",NFL,Reported mean and SD,,"Table 1, diagnoses reported separately (PMC6817981)",1,pg/ml,"Direct group means and SDs, including NfL."
+iNPH_vs_AD,"Manniche et al., 2020",NFL,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
+iNPH_vs_AD,"Mao et al., 2021",NFL,Reported mean and SD,,Published biomarker comparison,1,pg/ml,
 iNPH_vs_AD,"Abu-Rumeileh et al., 2019",NFL,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,Table 2,0,pg/mL,Matched AD outcome from same source as reclassified HC NfL.
-iNPH_vs_AD,"Jeppsson et al., 2019",MCP-1,Reported mean and SD,None,"Table 1, diagnoses reported separately (PMC6817981)",1,pg/ml,"Direct group means and SDs, including NfL."
+iNPH_vs_AD,"Jeppsson et al., 2019",MCP-1,Reported mean and SD,,"Table 1, diagnoses reported separately (PMC6817981)",1,pg/ml,"Direct group means and SDs, including NfL."
 iNPH_vs_AD,"Kapaki et al., 2007",pTau by tTau,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,Table 1,0,unitless,
 iNPH_vs_AD,"Santangelo et al., 2019",pTau by tTau,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,Table 2,0,unitless,
 iNPH_vs_AD,"Kapaki et al., 2007",pTau by AB42,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,Table 1,0,unitless,
 iNPH_vs_AD,"Kawamura et al., 2021",pTau by AB42,Reported mean/SD in both cohorts,Combine n=32 and 13 using within- and between-group variance,Table 1,1,unitless,
 iNPH_vs_AD,"Santangelo et al., 2019",pTau by AB42,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,Table 2,0,unitless,
 iNPH_vs_AD,"Kawamura et al., 2021",AB oligomers,Reported mean/SD in both cohorts,Combine n=32 and 13 using within- and between-group variance,Table 1,1,pM,
-iNPH_vs_AD,"Schirinzi et al., 2015",AB42 by pTau,Reported mean and SD,None,Figure 1A (p. 3),1,unitless,
+iNPH_vs_AD,"Schirinzi et al., 2015",AB42 by pTau,Reported mean and SD,,Figure 1A (p. 3),1,unitless,
+iNPH_vs_HC,"Schirinzi et al., 2015",AB42,Reported mean and SD,,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",1,pg/ml,Subjects and Clinical Assessment. Controls were being investigated for suspected chronic polyneuropathy.
+iNPH_vs_HC,"Yang L et al., 2023",AB42,Reported mean and SD,,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",1,pg/ml,Huadong Hospital. Possible overlap of iNPH cases. Use one report per endpoint. Yang L Table 1.
+iNPH_vs_HC,"de Geus et al., 2023",tTau,Reported mean and SD,,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",1,pg/ml,"de Geus 2023 Table 1 or 2025 main Table. MGH biobank, shared IRB 2015P000221. Use one report per endpoint. Cognitively unimpaired neurology patients, some with CNS disease."
+iNPH_vs_HC,"de Geus et al., 2025",tTau,Reported mean and SD,,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",1,_,"de Geus 2023 Table 1 or 2025 main Table. MGH biobank, shared IRB 2015P000221. Use one report per endpoint. Cognitively unimpaired neurology patients, some with CNS disease."
+iNPH_vs_HC,"Schirinzi et al., 2015",tTau,Reported mean and SD,,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",1,pg/ml,Subjects and Clinical Assessment. Controls were being investigated for suspected chronic polyneuropathy.
+iNPH_vs_HC,"Yang L et al., 2023",tTau,Reported mean and SD,,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",1,pg/ml,Huadong Hospital. Possible overlap of iNPH cases. Use one report per endpoint. Yang L Table 1.
+iNPH_vs_HC,"de Geus et al., 2023",pTau181,Reported mean and SD,,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",1,pg/ml,"de Geus 2023 Table 1 or 2025 main Table. MGH biobank, shared IRB 2015P000221. Use one report per endpoint. Cognitively unimpaired neurology patients, some with CNS disease."
+iNPH_vs_HC,"de Geus et al., 2025",pTau181,Reported mean and SD,,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",1,_,"de Geus 2023 Table 1 or 2025 main Table. MGH biobank, shared IRB 2015P000221. Use one report per endpoint. Cognitively unimpaired neurology patients, some with CNS disease."
+iNPH_vs_HC,"Schirinzi et al., 2015",pTau181,Reported mean and SD,,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",1,pg/ml,Subjects and Clinical Assessment. Controls were being investigated for suspected chronic polyneuropathy.
+iNPH_vs_HC,"Yang L et al., 2023",pTau181,Reported mean and SD,,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",1,pg/ml,Huadong Hospital. Possible overlap of iNPH cases. Use one report per endpoint. Yang L Table 1.
+iNPH_vs_HC,"de Geus et al., 2023",AB42 by AB40,Reported mean and SD,,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",1,unitless,"de Geus 2023 Table 1 or 2025 main Table. MGH biobank, shared IRB 2015P000221. Use one report per endpoint. Cognitively unimpaired neurology patients, some with CNS disease."
+iNPH_vs_HC,"de Geus et al., 2025",AB42 by AB40,Reported mean and SD,,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",1,unitless,"de Geus 2023 Table 1 or 2025 main Table. MGH biobank, shared IRB 2015P000221. Use one report per endpoint. Cognitively unimpaired neurology patients, some with CNS disease."
+iNPH_vs_HC,"Schirinzi et al., 2015",AB42 by pTau,Reported mean and SD,,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",1,unitless,Figure 1A. Controls undergoing lumbar puncture for suspected chronic polyneuropathy.
+iNPH_vs_HC,"Torretta et al., 2018",AB42,"Median, range and SD",Range-derived centre; reported SD,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",0,pg/ml,Range-derived center: sensitivity only. Run 2018 and 2021 separately because cohort independence is unresolved.
+iNPH_vs_HC,"Torretta et al., 2021",AB42,"Median, range and SD",Range-derived centre; reported SD,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",0,pg/ml,Range-derived center: sensitivity only. Run 2018 and 2021 separately because cohort independence is unresolved.
+iNPH_vs_HC,"Torretta et al., 2018",tTau,"Median, range and SD",Range-derived centre; reported SD,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",0,pg/ml,Range-derived center: sensitivity only. Run 2018 and 2021 separately because cohort independence is unresolved.
+iNPH_vs_HC,"Torretta et al., 2021",tTau,"Median, range and SD",Range-derived centre; reported SD,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",0,pg/ml,Range-derived center: sensitivity only. Run 2018 and 2021 separately because cohort independence is unresolved.
+iNPH_vs_HC,"Torretta et al., 2018",pTau181,"Median, range and SD",Range-derived centre; reported SD,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",0,pg/ml,Range-derived center: sensitivity only. Run 2018 and 2021 separately because cohort independence is unresolved.
+iNPH_vs_HC,"Torretta et al., 2021",pTau181,"Median, range and SD",Range-derived centre; reported SD,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",0,pg/ml,Range-derived center: sensitivity only. Run 2018 and 2021 separately because cohort independence is unresolved.
+iNPH_vs_HC,"Jeppsson et al., 2016",AB42,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",0,ng/L,Possible cohort overlap (same centre/series; participant-level overlap unconfirmed). One report per outcome in primary; all-reports sensitivity only. Revision-stage decision.
+iNPH_vs_HC,"Jeppsson et al., 2013",AB42,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",0,ng/L,Possible cohort overlap (same centre/series; participant-level overlap unconfirmed). One report per outcome in primary; all-reports sensitivity only. Revision-stage decision.
+iNPH_vs_HC,"Jeppsson et al., 2016",AB40,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",0,ng/L,Possible cohort overlap (same centre/series; participant-level overlap unconfirmed). One report per outcome in primary; all-reports sensitivity only. Revision-stage decision.
+iNPH_vs_HC,"Jeppsson et al., 2016",AB38,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",0,ng/L,Possible cohort overlap (same centre/series; participant-level overlap unconfirmed). One report per outcome in primary; all-reports sensitivity only. Revision-stage decision.
+iNPH_vs_HC,"Jeppsson et al., 2013",tTau,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",0,,Possible cohort overlap (same centre/series; participant-level overlap unconfirmed). One report per outcome in primary; all-reports sensitivity only. Revision-stage decision.
+iNPH_vs_HC,"Jeppsson et al., 2013",pTau181,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",0,,Possible cohort overlap (same centre/series; participant-level overlap unconfirmed). One report per outcome in primary; all-reports sensitivity only. Revision-stage decision.
+iNPH_vs_HC,"Jeppsson et al., 2016",sAPPalpha,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",0,ng/mL,Possible cohort overlap (same centre/series; participant-level overlap unconfirmed). One report per outcome in primary; all-reports sensitivity only. Revision-stage decision.
+iNPH_vs_HC,"Jeppsson et al., 2013",sAPPalpha,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",0,,Possible cohort overlap (same centre/series; participant-level overlap unconfirmed). One report per outcome in primary; all-reports sensitivity only. Revision-stage decision.
+iNPH_vs_HC,"Jeppsson et al., 2016",sAPPbeta,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",0,ng/mL,Possible cohort overlap (same centre/series; participant-level overlap unconfirmed). One report per outcome in primary; all-reports sensitivity only. Revision-stage decision.
+iNPH_vs_HC,"Jeppsson et al., 2013",sAPPbeta,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",0,,Possible cohort overlap (same centre/series; participant-level overlap unconfirmed). One report per outcome in primary; all-reports sensitivity only. Revision-stage decision.
+iNPH_vs_HC,"Jeppsson et al., 2016",NFL,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",0,ng/L,Possible cohort overlap (same centre/series; participant-level overlap unconfirmed). One report per outcome in primary; all-reports sensitivity only. Revision-stage decision.
+iNPH_vs_HC,"Jeppsson et al., 2013",NFL,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",0,,Possible cohort overlap (same centre/series; participant-level overlap unconfirmed). One report per outcome in primary; all-reports sensitivity only. Revision-stage decision.
+iNPH_vs_HC,"Jeppsson et al., 2013",MCP-1,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",0,,Possible cohort overlap (same centre/series; participant-level overlap unconfirmed). One report per outcome in primary; all-reports sensitivity only. Revision-stage decision.
+iNPH_vs_HC,"Pyykko et al., 2014",AB42,Reported mean and SD,,"Table 2, ventricular CSF; shunt-responsive iNPH n=48 vs Other n=23 (symptomatic, no iNPH)",1,ng/L,Ventricular CSF: lumbar group n not reported
+iNPH_vs_HC,"Pyykko et al., 2014",tTau,Reported mean and SD,,"Table 2, ventricular CSF; shunt-responsive iNPH n=48 vs Other n=23 (symptomatic, no iNPH)",1,ng/L,Ventricular CSF: lumbar group n not reported
+iNPH_vs_HC,"Pyykko et al., 2014",pTau181,Reported mean and SD,,"Table 2, ventricular CSF; shunt-responsive iNPH n=48 vs Other n=23 (symptomatic, no iNPH)",1,ng/L,Ventricular CSF: lumbar group n not reported
+iNPH_vs_HC,"Pyykko et al., 2014",sAPPalpha,Reported mean and SD,,"Table 2, ventricular CSF; shunt-responsive iNPH n=48 vs Other n=23 (symptomatic, no iNPH)",1,ng/L,Ventricular CSF: lumbar group n not reported
+iNPH_vs_HC,"Pyykko et al., 2014",sAPPbeta,Reported mean and SD,,"Table 2, ventricular CSF; shunt-responsive iNPH n=48 vs Other n=23 (symptomatic, no iNPH)",1,ng/L,Ventricular CSF: lumbar group n not reported
+iNPH_vs_HC,"Pyykko et al., 2014",NFL,Reported mean and SD,,"Table 2, ventricular CSF; shunt-responsive iNPH n=48 vs Other n=23 (symptomatic, no iNPH)",1,ng/L,Ventricular CSF: lumbar group n not reported
+iNPH_vs_HC,"Pyykko et al., 2014",MCP-1,Reported mean and SD,,"Table 2, ventricular CSF; shunt-responsive iNPH n=48 vs Other n=23 (symptomatic, no iNPH)",1,ng/L,Ventricular CSF: lumbar group n not reported
+iNPH_vs_HC,"Pyykko et al., 2014",IL-8,Reported mean and SD,,"Table 2, ventricular CSF; shunt-responsive iNPH n=48 vs Other n=23 (symptomatic, no iNPH)",1,ng/L,Ventricular CSF: lumbar group n not reported
+iNPH_vs_HC,"Pyykko et al., 2014",MBP,Reported mean and SD,,"Table 2, ventricular CSF; shunt-responsive iNPH n=48 vs Other n=23 (symptomatic, no iNPH)",1,ng/L,Ventricular CSF: lumbar group n not reported
+iNPH_vs_HC,"Kudo et al., 2000",tTau,Individual patient values,Mean and SD computed from Table 2,"Table 2 (idiopathic cases) and Results; controls 138 (42), n=13",1,pg/ml,Orthopaedic controls; moved from the AD comparison
+iNPH_vs_AD,"de Geus et al., 2023",tTau,Reported mean and SD,,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",1,pg/ml,"de Geus 2023 Table 1 or 2025 main Table. MGH biobank, shared IRB 2015P000221. Use one report per endpoint. Workbook uses biomarker-positive MCI-AD subgroup (n=95)."
+iNPH_vs_AD,"de Geus et al., 2023",pTau181,Reported mean and SD,,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",1,pg/ml,"de Geus 2023 Table 1 or 2025 main Table. MGH biobank, shared IRB 2015P000221. Use one report per endpoint. Workbook uses biomarker-positive MCI-AD subgroup (n=95)."
+iNPH_vs_AD,"de Geus et al., 2023",AB42 by AB40,Reported mean and SD,,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",1,unitless,"de Geus 2023 Table 1 or 2025 main Table. MGH biobank, shared IRB 2015P000221. Use one report per endpoint. Workbook uses biomarker-positive MCI-AD subgroup (n=95)."
+iNPH_vs_AD,"Said et al., 2022",AB42,Median and range,Luo/Wan range estimators,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",0,pg/mL,Table 1. Converted from median and range. Aβ40 also available. Keep Aβ42/t-tau separate from t-tau/Aβ42.
+iNPH_vs_AD,"Said et al., 2022",AB40,Median and range,Luo/Wan range estimators,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",0,pg/mL,Table 1. Converted from median and range. Aβ40 also available. Keep Aβ42/t-tau separate from t-tau/Aβ42.
+iNPH_vs_AD,"Said et al., 2022",pTau181,Median and range,Luo/Wan range estimators,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",0,pg/mL,Table 1. Converted from median and range. Aβ40 also available. Keep Aβ42/t-tau separate from t-tau/Aβ42.
+iNPH_vs_AD,"Said et al., 2022",tTau,Median and range,Luo/Wan range estimators,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",0,pg/mL,Table 1. Converted from median and range. Aβ40 also available. Keep Aβ42/t-tau separate from t-tau/Aβ42.
+iNPH_vs_AD,"Torretta et al., 2018",AB42,"Median, range and SD",Range-derived centre; reported SD,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",0,pg/ml,Range-derived center: sensitivity only. Run 2018 and 2021 separately because cohort independence is unresolved.
+iNPH_vs_AD,"Torretta et al., 2021",AB42,"Median, range and SD",Range-derived centre; reported SD,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",0,pg/ml,Range-derived center: sensitivity only. Run 2018 and 2021 separately because cohort independence is unresolved.
+iNPH_vs_AD,"Torretta et al., 2018",tTau,"Median, range and SD",Range-derived centre; reported SD,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",0,pg/ml,Range-derived center: sensitivity only. Run 2018 and 2021 separately because cohort independence is unresolved.
+iNPH_vs_AD,"Torretta et al., 2021",tTau,"Median, range and SD",Range-derived centre; reported SD,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",0,pg/ml,Range-derived center: sensitivity only. Run 2018 and 2021 separately because cohort independence is unresolved.
+iNPH_vs_AD,"Kamalian et al., 2024",pTau181,Reported mean and SD,,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",1,pg/ml,Comparator is biomarker-positive MCI. Reserve the pure MCI group for sensitivity.
+iNPH_vs_AD,"Torretta et al., 2018",pTau181,"Median, range and SD",Range-derived centre; reported SD,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",0,pg/ml,Range-derived center: sensitivity only. Run 2018 and 2021 separately because cohort independence is unresolved.
+iNPH_vs_AD,"Torretta et al., 2021",pTau181,"Median, range and SD",Range-derived centre; reported SD,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",0,pg/ml,Range-derived center: sensitivity only. Run 2018 and 2021 separately because cohort independence is unresolved.
+iNPH_vs_AD,"Kamalian et al., 2024",AB42 by AB40,Reported mean and SD,,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",1,unitless,Comparator is biomarker-positive MCI. Reserve the pure MCI group for sensitivity.
+iNPH_vs_AD,"Kamalian et al., 2024",NFL,Reported mean and SD,,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",1,pg/ml,Comparator is biomarker-positive MCI. Reserve the pure MCI group for sensitivity.
+iNPH_vs_AD,"Santangelo et al., 2019",AB42,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",0,ng/L,Possible cohort overlap (same centre/series; participant-level overlap unconfirmed). One report per outcome in primary; all-reports sensitivity only. Revision-stage decision.
+iNPH_vs_AD,"Santangelo et al., 2019",tTau,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",0,ng/L,Possible cohort overlap (same centre/series; participant-level overlap unconfirmed). One report per outcome in primary; all-reports sensitivity only. Revision-stage decision.
+iNPH_vs_AD,"Santangelo et al., 2019",pTau181,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",0,ng/L,Possible cohort overlap (same centre/series; participant-level overlap unconfirmed). One report per outcome in primary; all-reports sensitivity only. Revision-stage decision.
+iNPH_vs_AD,"Pyykko et al., 2014",AB42,Reported mean and SD,,"Table 2, ventricular CSF; shunt-responsive iNPH n=48 vs AD n=16",1,ng/L,Ventricular CSF: lumbar group n not reported
+iNPH_vs_AD,"Pyykko et al., 2014",tTau,Reported mean and SD,,"Table 2, ventricular CSF; shunt-responsive iNPH n=48 vs AD n=16",1,ng/L,Ventricular CSF: lumbar group n not reported
+iNPH_vs_AD,"Pyykko et al., 2014",pTau181,Reported mean and SD,,"Table 2, ventricular CSF; shunt-responsive iNPH n=48 vs AD n=16",1,ng/L,Ventricular CSF: lumbar group n not reported
+iNPH_vs_AD,"Pyykko et al., 2014",sAPPalpha,Reported mean and SD,,"Table 2, ventricular CSF; shunt-responsive iNPH n=48 vs AD n=16",1,ng/L,Ventricular CSF: lumbar group n not reported
+iNPH_vs_AD,"Pyykko et al., 2014",sAPPbeta,Reported mean and SD,,"Table 2, ventricular CSF; shunt-responsive iNPH n=48 vs AD n=16",1,ng/L,Ventricular CSF: lumbar group n not reported
+iNPH_vs_AD,"Pyykko et al., 2014",NFL,Reported mean and SD,,"Table 2, ventricular CSF; shunt-responsive iNPH n=48 vs AD n=16",1,ng/L,Ventricular CSF: lumbar group n not reported
+iNPH_vs_AD,"Pyykko et al., 2014",MCP-1,Reported mean and SD,,"Table 2, ventricular CSF; shunt-responsive iNPH n=48 vs AD n=16",1,ng/L,Ventricular CSF: lumbar group n not reported
+iNPH_vs_HC,"Braun et al., 2023",MCP-1,Reported mean and SD,,Reviewed workbook (R1),1,,NPX (log2) scale
+iNPH_vs_HC,"Abu-Rumeileh et al., 2019",Sulfatide,Median and IQR,Luo/Wan,Reviewed workbook (R1),0,,Values are the NfL row (Table 2); filed under Sulfatide in the reviewed workbook
+iNPH_vs_HC,"Kamalian et al., 2024",Sulfatide,Reported mean and SD,,Reviewed workbook (R1),1,,Values are the NfL row (Table 1); filed under Sulfatide in the reviewed workbook
+iNPH_vs_HC,"Kapaki et al., 2007",AB42 by tTau,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,Table 1,0,unitless,Sheet name in the reviewed workbook: AB42 by tTau
+iNPH_vs_HC,"Mao et al., 2021",AB42 by tTau,Reported mean and SD,,Published biomarker comparison,1,unitless,Sheet name in the reviewed workbook: AB42 by tTau
+iNPH_vs_HC,"Schirinzi et al., 2015",pTau by AB42,Reported mean and SD,,"Moved from List nonprimary (R1 inclusion rule, 25 Nov 2026)",1,unitless,Figure 1A. Controls undergoing lumbar puncture for suspected chronic polyneuropathy. Sheet name in the reviewed workbook: pTau by AB42
+iNPH_vs_AD,"Kapaki et al., 2007",AB42 by tTau,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,Table 1,0,unitless,Sheet name in the reviewed workbook: AB42 by tTau
+iNPH_vs_AD,"Mao et al., 2021",AB42 by tTau,Reported mean and SD,,Published biomarker comparison,1,unitless,Sheet name in the reviewed workbook: AB42 by tTau
+iNPH_vs_AD,"Said et al., 2022",AB42 by tTau,Median and range,Luo/Wan,Reviewed workbook (R1),0,,
+iNPH_vs_AD,"Santangelo et al., 2019",AB42 by tTau,Median and IQR,Luo quartile mean; Wan sample-size-adjusted IQR SD,Table 2,0,unitless,Sheet name in the reviewed workbook: AB42 by tTau
+iNPH_vs_AD,"Tsai et al., 2015",AB42 by tTau,Reported mean and SD,,Reviewed workbook (R1),1,,"Amyloid tau index, not a simple ratio"
+iNPH_vs_AD,"Said et al., 2022",AB42 by AB40,Median and range,Luo/Wan,Reviewed workbook (R1),0,,
+iNPH_vs_AD,"Schirinzi et al., 2015",pTau by AB42,Reported mean and SD,,Figure 1A (p. 3),1,unitless,Sheet name in the reviewed workbook: pTau by AB42
+iNPH_vs_AD,"Seppala et al., 2012",AB42,Reported mean and SD,,"Table 3, p. 1573 (ventricular CSF; AD n=51 vs iNPH n=101)",1,pg/ml,AD and iNPH are classifications of one cohort; sensitivity analysis omits Seppala
+iNPH_vs_AD,"Seppala et al., 2012",tTau,Reported mean and SD,,"Table 3, p. 1573 (ventricular CSF; AD n=51 vs iNPH n=101)",1,pg/ml,AD and iNPH are classifications of one cohort; sensitivity analysis omits Seppala
+iNPH_vs_AD,"Seppala et al., 2012",pTau181,Reported mean and SD,,"Table 3, p. 1573 (ventricular CSF; AD n=51 vs iNPH n=101)",1,pg/ml,AD and iNPH are classifications of one cohort; sensitivity analysis omits Seppala
+iNPH_vs_AD,"Seppala et al., 2012",AB42 by tTau,Reported mean and SD,,"Table 3, p. 1573 (ventricular CSF; AD n=51 vs iNPH n=101)",1,pg/ml,AD and iNPH are classifications of one cohort; sensitivity analysis omits Seppala

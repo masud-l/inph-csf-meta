@@ -1,0 +1,5 @@
+"biomarker","comparison","k","k_primary","inph_n","inph_range","inph_wmean","comp_n","comp_range","comp_wmean","gap"
+"Aβ42","iNPH vs Healthy Controls",25,27,895,"188–965","529",559,"255–1330","817","-288"
+"Aβ42","iNPH vs Alzheimer Disease",27,28,1029,"251–965","585",1198,"189–905","442","143"
+"p-tau181","iNPH vs Healthy Controls",24,27,867,"10–48","30",616,"17–58","39","-9"
+"p-tau181","iNPH vs Alzheimer Disease",28,30,1084,"10–85","32",1307,"40–164","89","-57"

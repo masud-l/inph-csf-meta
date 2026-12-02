@@ -1,28 +1,29 @@
 "variable","characteristic","biomarker","comparison","groups","k_tested","QM","df","p_between"
-"iNPH_criteria","iNPH diagnostic criteria","AB42","iNPH_vs_HC","International guidelines (Relkin 2005) | Japanese guidelines (any edition) | Other criteria",21,10.7138686920222,2,0.00471533957184306
-"iNPH_criteria","iNPH diagnostic criteria","AB42","iNPH_vs_AD","International guidelines (Relkin 2005) | Japanese guidelines (any edition)",20,0.945976564972834,1,0.330745546924468
-"iNPH_criteria","iNPH diagnostic criteria","pTau181","iNPH_vs_HC","International guidelines (Relkin 2005) | Japanese guidelines (any edition)",18,6.96717239465725,1,0.00830185800052595
-"iNPH_criteria","iNPH diagnostic criteria","pTau181","iNPH_vs_AD","International guidelines (Relkin 2005) | Japanese guidelines (any edition)",21,3.5278950395047,1,0.0603443531570678
-"iNPH_criteria","iNPH diagnostic criteria","tTau","iNPH_vs_HC","International guidelines (Relkin 2005) | Japanese guidelines (any edition) | Other criteria",19,1.15707650258038,2,0.560717395741938
-"iNPH_criteria","iNPH diagnostic criteria","tTau","iNPH_vs_AD","International guidelines (Relkin 2005) | Japanese guidelines (any edition)",20,1.94896012226689,1,0.162698951534365
-"HC_control_type","Healthy-control type","AB42","iNPH_vs_HC","Clinical controls without neurodegeneration | Healthy volunteers",16,0.0304059980762532,1,0.861572208299174
-"HC_control_type","Healthy-control type","pTau181","iNPH_vs_HC","Clinical controls without neurodegeneration | Healthy volunteers",14,0.0203831554867415,1,0.886472155615678
-"HC_control_type","Healthy-control type","tTau","iNPH_vs_HC","Clinical controls without neurodegeneration | Healthy volunteers",15,2.89177750894078,1,0.0890326472065182
-"assay","Assay platform","AB42","iNPH_vs_HC","INNOTEST ELISA | Other platforms",18,1.4363356256038,1,0.230733237515471
-"assay","Assay platform","AB42","iNPH_vs_AD","INNOTEST ELISA | Other platforms",21,0.156576047197669,1,0.692328632872221
-"assay","Assay platform","pTau181","iNPH_vs_HC","INNOTEST ELISA | Other platforms",18,0.00896545237903518,1,0.924564180581431
-"assay","Assay platform","pTau181","iNPH_vs_AD","INNOTEST ELISA | Other platforms",22,0.0306783410810417,1,0.860959935026039
-"assay","Assay platform","tTau","iNPH_vs_HC","INNOTEST ELISA | Other platforms",16,2.57306102150278,1,0.108697218379441
-"assay","Assay platform","tTau","iNPH_vs_AD","INNOTEST ELISA | Other platforms",21,0.987032890431481,1,0.32046864485913
-"iNPH_CSF_indication","Indication for CSF sampling in iNPH","AB42","iNPH_vs_HC","Diagnostic work-up LP | Tap test",13,0.77807352417385,1,0.3777309728496
-"iNPH_CSF_indication","Indication for CSF sampling in iNPH","AB42","iNPH_vs_AD","Diagnostic work-up LP | Tap test",15,0.350000339131781,1,0.554112938095249
-"iNPH_CSF_indication","Indication for CSF sampling in iNPH","pTau181","iNPH_vs_HC","Diagnostic work-up LP | Tap test",12,0.388015635243871,1,0.533344316577076
-"iNPH_CSF_indication","Indication for CSF sampling in iNPH","pTau181","iNPH_vs_AD","Diagnostic work-up LP | Tap test",14,0.215933795935242,1,0.642155782691901
-"iNPH_CSF_indication","Indication for CSF sampling in iNPH","tTau","iNPH_vs_HC","Diagnostic work-up LP | Tap test",12,1.36523653952491,1,0.24263200118409
-"iNPH_CSF_indication","Indication for CSF sampling in iNPH","tTau","iNPH_vs_AD","Diagnostic work-up LP | Tap test",15,1.71216824269273,1,0.190704293603866
-"AD_criteria","AD diagnostic criteria","AB42","iNPH_vs_AD","NIA-AA 2011 | NINCDS-ADRDA 1984",18,0.50734638713829,1,0.476289846610799
-"AD_criteria","AD diagnostic criteria","pTau181","iNPH_vs_AD","NIA-AA 2011 | NINCDS-ADRDA 1984 | Other criteria",20,3.02560319123547,2,0.220291943678522
-"AD_criteria","AD diagnostic criteria","tTau","iNPH_vs_AD","NIA-AA 2011 | NINCDS-ADRDA 1984 | Other criteria",20,2.20647984360834,2,0.331794352620155
-"shunt_responders_only","iNPH restricted to shunt responders","AB42","iNPH_vs_AD","No | Yes",10,6.26006859746375,1,0.0123489422023594
-"shunt_responders_only","iNPH restricted to shunt responders","pTau181","iNPH_vs_HC","No | Yes",12,0.100041240381413,1,0.7517801495935
-"shunt_responders_only","iNPH restricted to shunt responders","pTau181","iNPH_vs_AD","No | Yes",11,1.76014949463605,1,0.184605870092867
+"iNPH_criteria","iNPH diagnostic criteria","AB42","iNPH_vs_HC","International guidelines (Relkin 2005) | Japanese guidelines (any edition) | Other criteria",25,0.0475727471192195,2,0.976494292477487
+"iNPH_criteria","iNPH diagnostic criteria","AB42","iNPH_vs_AD","International guidelines (Relkin 2005) | Japanese guidelines (any edition)",21,0.983859478214668,1,0.32124781707484
+"iNPH_criteria","iNPH diagnostic criteria","pTau181","iNPH_vs_HC","International guidelines (Relkin 2005) | Japanese guidelines (any edition)",22,2.4594886474023,1,0.116816806195251
+"iNPH_criteria","iNPH diagnostic criteria","pTau181","iNPH_vs_AD","International guidelines (Relkin 2005) | Japanese guidelines (any edition)",23,4.76489532483591,1,0.0290458254627358
+"iNPH_criteria","iNPH diagnostic criteria","tTau","iNPH_vs_HC","International guidelines (Relkin 2005) | Japanese guidelines (any edition) | Other criteria",23,1.57790093211457,2,0.454321370847098
+"iNPH_criteria","iNPH diagnostic criteria","tTau","iNPH_vs_AD","International guidelines (Relkin 2005) | Japanese guidelines (any edition)",21,2.33337380839589,1,0.1266271662038
+"HC_control_type","Healthy-control type","AB42","iNPH_vs_HC","Clinical controls without neurodegeneration | Healthy volunteers",20,0.271335360053977,1,0.602437405008025
+"HC_control_type","Healthy-control type","pTau181","iNPH_vs_HC","Clinical controls without neurodegeneration | Healthy volunteers",19,0.101366825556943,1,0.750195514800768
+"HC_control_type","Healthy-control type","tTau","iNPH_vs_HC","Clinical controls without neurodegeneration | Healthy volunteers",20,5.17152777745275,1,0.0229600147859003
+"assay","Assay platform","AB42","iNPH_vs_HC","INNOTEST ELISA | Other platforms",19,0.852037933646637,1,0.355976454836874
+"assay","Assay platform","AB42","iNPH_vs_AD","INNOTEST ELISA | Other platforms",21,0.164751501963991,1,0.684819072300392
+"assay","Assay platform","pTau181","iNPH_vs_HC","INNOTEST ELISA | Other platforms",20,0.000443657114331192,1,0.983195264759952
+"assay","Assay platform","pTau181","iNPH_vs_AD","INNOTEST ELISA | Other platforms",23,0.173033624108494,1,0.677429683660887
+"assay","Assay platform","tTau","iNPH_vs_HC","INNOTEST ELISA | Other platforms",18,1.87031390079188,1,0.171439132394819
+"assay","Assay platform","tTau","iNPH_vs_AD","INNOTEST ELISA | Other platforms",21,1.01287635509983,1,0.314214738141822
+"iNPH_CSF_indication","Indication for CSF sampling in iNPH","AB42","iNPH_vs_HC","Diagnostic work-up LP | Tap test",15,0.00150072038392005,1,0.969098373619565
+"iNPH_CSF_indication","Indication for CSF sampling in iNPH","AB42","iNPH_vs_AD","Diagnostic work-up LP | Tap test",16,0.327792476440597,1,0.566961858276806
+"iNPH_CSF_indication","Indication for CSF sampling in iNPH","pTau181","iNPH_vs_HC","Diagnostic work-up LP | Tap test",14,0.850628587428051,1,0.356374574253012
+"iNPH_CSF_indication","Indication for CSF sampling in iNPH","pTau181","iNPH_vs_AD","Diagnostic work-up LP | Tap test",16,0.461220980104669,1,0.497053898727767
+"iNPH_CSF_indication","Indication for CSF sampling in iNPH","tTau","iNPH_vs_HC","Diagnostic work-up LP | Tap test",14,0.777216132000445,1,0.377993900061499
+"iNPH_CSF_indication","Indication for CSF sampling in iNPH","tTau","iNPH_vs_AD","Diagnostic work-up LP | Tap test",16,1.960882744569,1,0.161418941989682
+"AD_criteria","AD diagnostic criteria","AB42","iNPH_vs_AD","NIA-AA 2011 | NINCDS-ADRDA 1984",20,0.336436965821128,1,0.561893128700718
+"AD_criteria","AD diagnostic criteria","pTau181","iNPH_vs_AD","NIA-AA 2011 | NINCDS-ADRDA 1984 | Other criteria",22,3.26680795670305,2,0.195263767935983
+"AD_criteria","AD diagnostic criteria","tTau","iNPH_vs_AD","NIA-AA 2011 | NINCDS-ADRDA 1984 | Other criteria",22,2.67787898730877,2,0.262123504870962
+"shunt_responders_only","iNPH restricted to shunt responders","AB42","iNPH_vs_AD","No | Yes",12,6.32525618089664,1,0.0119030290875442
+"shunt_responders_only","iNPH restricted to shunt responders","pTau181","iNPH_vs_HC","No | Yes",14,0.153122605278823,1,0.695568968228369
+"shunt_responders_only","iNPH restricted to shunt responders","pTau181","iNPH_vs_AD","No | Yes",14,1.51583059952606,1,0.21825153980873
+"shunt_responders_only","iNPH restricted to shunt responders","tTau","iNPH_vs_AD","No | Yes",12,1.31988952288998,1,0.250611878832662
