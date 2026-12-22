@@ -4,7 +4,7 @@ title: "inph-csf-meta: R pipeline for the meta-analysis of CSF biomarker profile
 version: 1.2.0
 date-released: 2026-12-22
 license: MIT
-doi: 10.5281/zenodo.24524958   # replace with the concept DOI ("Cite all versions") shown on the Zenodo record
+doi: 10.5281/zenodo.24524957
 repository-code: "https://github.com/masud-l/inph-csf-meta"
 type: software
 authors:

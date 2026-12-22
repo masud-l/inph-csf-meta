@@ -1,6 +1,6 @@
 # inph-csf-meta
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24524958.svg)](https://doi.org/10.5281/zenodo.24524958)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24524957.svg)](https://doi.org/10.5281/zenodo.24524957)
 
 R pipeline and study-level data for the systematic review and meta-analysis
 
@@ -149,7 +149,7 @@ overlap.
 ## Citation
 
 Please cite the article and this archive (`CITATION.cff`), using the v1.2.0 version DOI shown on the
-Zenodo record (all versions: https://doi.org/10.5281/zenodo.24524958). When reusing the extracted values,
+Zenodo record (all versions: https://doi.org/10.5281/zenodo.24524957). When reusing the extracted values,
 please also cite the original studies.
 
 ## Licence
