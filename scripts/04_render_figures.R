@@ -7,7 +7,7 @@
 # -------
 # Cerebrospinal fluid biomarkers distinguishing idiopathic normal pressure
 # hydrocephalus (iNPH) from healthy controls and Alzheimer disease:
-# a systematic review and meta-analysis (41 studies).
+# a systematic review (40 reports) and meta-analysis (39 reports).
 #
 # Purpose
 # -------
@@ -69,11 +69,11 @@ for (nm in names(smd_results)) {
   if (is.null(p)) next
   # Height scales with study count; floor at 3.5" so k=2 plots (no pooled row)
   # still have enough breathing room for headers, labels, and axis.
-  height <- max(3.5, 1.6 + 0.32 * (s$k + 1))             # scale to study count
+  height <- max(3.5, 1.8 + 0.32 * (s$k + 1))             # scale to study count
   fn <- sprintf("forest_%s_%s",
                 bm_tag(s$biomarker),
                 comparison_style(s$comparison)$tag)
-  save_bist(p, fn, width = 6.5, height = height)
+  save_bist(p, fn, width = 7.6, height = height)       # v1.2.0: + group sizes
 }
 
 # ---- Diagnostic figures -----------------------------------------------------
@@ -96,10 +96,10 @@ for (bm in unique(dr$per_study$biomarker)) {
                     message("  ! ", bm, "/", cmp, ": ", conditionMessage(e))
                     NULL })
     if (is.null(p)) next
-    height <- 1.8 + 0.32 * (nrow(ps) + 1)
+    height <- 2.2 + 0.34 * (nrow(ps) + 1)
     fn <- sprintf("dta_forest_%s_%s", bm_tag(bm),
                   comparison_style(cmp)$tag)
-    save_bist(p, fn, width = 9, height = height)
+    save_bist(p, fn, width = 12, height = height)      # v1.2.0: + 2x2 counts
   }
 }
 

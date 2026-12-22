@@ -7,7 +7,7 @@
 # -------
 # Cerebrospinal fluid biomarkers distinguishing idiopathic normal pressure
 # hydrocephalus (iNPH) from healthy controls and Alzheimer disease:
-# a systematic review and meta-analysis (41 studies).
+# a systematic review (40 reports) and meta-analysis (39 reports).
 #
 # Purpose
 # -------

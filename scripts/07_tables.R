@@ -7,7 +7,7 @@
 # -------
 # Cerebrospinal fluid biomarkers distinguishing idiopathic normal pressure
 # hydrocephalus (iNPH) from healthy controls and Alzheimer disease:
-# a systematic review and meta-analysis (41 studies).
+# a systematic review (40 reports) and meta-analysis (39 reports).
 #
 # Purpose
 # -------
@@ -19,19 +19,23 @@
 #                           p-tau181 concentrations (pg/mL or ng/L rows only)
 #   Supplementary Table S5 - empirical diagnostic accuracy vs Alzheimer disease
 #                           (pooled estimates, Kawamura sensitivity row and
-#                           study-level 2x2 counts)
-#   Supplementary Table S7 - robustness of the diagnostic accuracy estimates
-#                           (sensitivity analyses, model details, studies
-#                           reporting both markers; from Step 03)
-#   Numbering follows the manuscript. Supplementary Tables S1-S2 (JBI quality
-#   appraisal) are prepared by hand.
+#                           study-level 2x2 counts with group sizes)
+#   Supplementary Table S6 - SMD-derived AUC (exploratory; restored in v1.2.0
+#                           from Supplementary_Table_S6_data.csv of Step 03)
+#   Supplementary Table S8 - 2x2 counts and group sizes for the study-level
+#                           diagnostic characteristics table (CSV only; the
+#                           rest of S8 and Table S7 are prepared by hand)
+#   Supplementary Table S9 - robustness and model diagnostics of the
+#                           diagnostic accuracy estimates (proposed new table
+#                           for Reviewer 1 C5; from Step 03)
+#   Numbering follows the submitted supplement (S1-S8) plus the proposed S9.
+#   Supplementary Tables S1-S2 (JBI) and S7 (clinical context) are by hand.
 #
 # Key behaviour
 # -------------
 # - Biomarker names normalised (diagnostic vs SMD spelling).
-# - (Revision) The former Supplementary Tables S6-S7 (SMD-derived AUC and its
-#   comparison with the empirical AUC) were removed; the SMD-derived AUC is
-#   not reported.
+# - v1.2.0: Supplementary Table S6 (SMD-derived AUC) is rendered again; the
+#   former comparison of empirical and derived AUC stays removed.
 # - Supplementary Table S4 filters CSF_Type to lumbar (trimmed, case-insensitive) and reports
 #   per-group concentration ranges, sample-size-weighted means, and the
 #   between-group gap.
@@ -47,8 +51,9 @@
 # Outputs
 # -------
 # output/tables/Table2.docx, Supplementary_Table_S3.docx,
-#   Supplementary_Table_S5.docx, Supplementary_Table_S7_diagnostic_robustness.docx
-#   (Supplementary_Table_S4.docx when unheld)
+#   Supplementary_Table_S4.docx, Supplementary_Table_S5.docx,
+#   Supplementary_Table_S6.docx, Supplementary_Table_S9_diagnostic_robustness.docx,
+#   Supplementary_Table_S8_counts.csv
 # output/tables/<table>_data.csv
 #
 # Run order
@@ -208,8 +213,8 @@ build_table_s5 <- function() {
     Studies     = rows$k,
     Sensitivity = fmt_ci_pc(rows$sensitivity, rows$sens_lo, rows$sens_hi),
     Specificity = fmt_ci_pc(rows$specificity, rows$spec_lo, rows$spec_hi),
-    AUC         = ifelse(is.na(rows$AUC), "Not estimable",
-                         sprintf("%.3f", rows$AUC)),
+    AUC         = ifelse(is.na(rows$AUC), "Not estimated\u2021",
+                         sprintf("%.2f", rows$AUC)),
     stringsAsFactors = FALSE
   )
 
@@ -230,6 +235,7 @@ build_table_s5 <- function() {
     Biomarker = biomarker_label(canonical_name(s1$biomarker)),
     TP = as.integer(s1$tp), FP = as.integer(s1$fp),
     FN = as.integer(s1$fn), TN = as.integer(s1$tn),
+    iNPH = as.integer(s1$tp + s1$fn), AD = as.integer(s1$fp + s1$tn),
     Source    = ifelse(is.na(src), "", src),
     stringsAsFactors = FALSE
   )
@@ -253,8 +259,9 @@ build_table_s5 <- function() {
             as.integer(kaw$tp), as.integer(kaw$fp),
             as.integer(kaw$fn), as.integer(kaw$tn)) else NA_character_
 
+  models <- setNames(rows$model, rows$biomarker)
   list(summary = summary_tbl, counts = counts_tbl,
-       kawamura_counts = kaw_counts,
+       kawamura_counts = kaw_counts, kawamura = kaw, models = models,
        has_kawamura = any(rows$biomarker == S5_KAWAMURA))
 }
 
@@ -275,13 +282,26 @@ render_table_s5_docx <- function(parts, file) {
 
   doc <- body_add_par(doc, "Study-level counts used in the main analyses",
                       style = "Normal")
-  doc <- body_add_table(doc, parts$counts, style = "table_template")
+  m2 <- parts$counts
+  names(m2)[names(m2) == "iNPH"] <- "iNPH, n"
+  names(m2)[names(m2) == "AD"]   <- "AD, n"
+  doc <- body_add_table(doc, m2, style = "table_template")
   doc <- body_add_par(doc, "", style = "Normal")
 
+  model_txt <- function(bm) {
+    m <- parts$models[[bm]]
+    if (is.null(m) || is.na(m)) return(NULL)
+    lab <- biomarker_label(canonical_name(bm))
+    if (grepl("^univariate", m))
+      paste0("For ", lab, ", the between-study correlation of the bivariate model reached its boundary (|\u03C1| > 0.99), so sensitivity and specificity were pooled in separate random-effects logit models and no summary ROC curve or AUC was estimated.")
+    else paste0("The ", lab, " summary uses a bivariate random-effects (Reitsma) model.")
+  }
   fn <- c(
-    "B denotes reconstructed counts consistent with the reported group sizes. C denotes a reconstruction for which the printed rates and stated group sizes could not be reconciled under conventional rounding. These counts can depend on the assumed ROC denominator or truncation of a printed percentage.",
-    "The A\u03B242 summary uses a bivariate random-effects model. For p-tau181, the between-study correlation reached the model boundary. Sensitivity and specificity were pooled in separate random-effects logit models. For pooling, 0.5 was added to each cell of a study table containing a zero. The counts above precede this correction.",
-    "Schirinzi\u2019s reconstructed denominators exceed enrollment. Kapaki\u2019s A\u03B242 threshold runs in the opposite direction to those of the other studies. Both were retained in the main analyses and examined by omission. Only the Kawamura derivation cohort contributes to the main A\u03B242 analysis. Its p-tau181 result was reserved for sensitivity analysis because eligibility depended on p-tau181."
+    "Every table is oriented with iNPH as the positive condition: TP and FN are iNPH cases classified as iNPH or as AD; FP and TN are AD cases classified as iNPH or as AD. Tables reported with AD as the positive class were reoriented (Kapaki 2007, Mazzeo 2022 and Kawamura 2021 for A\u03B242; Hoshi 2021, Jingami 2015 and Kapaki 2007 for p-tau181). For Kapaki 2007 the complementary iNPH rules of its AD criteria (A\u03B242 >268 and p-tau181 >47.4 pg/mL) are used.",
+    "Counts were reconstructed from the printed sensitivity and specificity and verified against each primary report. The group sizes are those that reproduce every printed rate for that marker when two or more rates agree (Kapaki 2007: A\u03B242 in 18 iNPH and 66 AD, p-tau181 in 15 iNPH and 53 AD; Abu-Rumeileh 2019: 59 AD); otherwise the enrolled group sizes with the nearest whole-number counts (Schirinzi 2015: 14 per group, although its printed rates cannot arise from 14). B, counts consistent with the stated group sizes; C, a reconstruction that depends on this rule. Alternative denominators are examined in Supplementary Table S9.",
+    model_txt("ab42"), model_txt("p-tau181"),
+    "For pooling, 0.5 was added to each cell of a study table containing a zero; the counts above precede this correction. Kawamura 2021 contributes its derivation cohort to the A\u03B242 analysis; its p-tau181 result was reserved for sensitivity analysis because p-tau181 contributed to eligibility.",
+    "\u2021 Not estimated: the summary ROC curve is not identifiable when the between-study correlation is at its boundary."
   )
   if (isTRUE(parts$has_kawamura))
     fn <- c(fn, paste0(
@@ -300,9 +320,10 @@ render_table_s5_docx <- function(parts, file) {
 # =============================================================================
 # Revision (R1.5, R2.1). Built from the Step 03 outputs
 # diagnostic_sensitivity.csv, diagnostic_model_details.csv and
-# diagnostic_paired_comparison.csv. Proposed number: S7 became free when the
-# empirical-vs-derived AUC table was dropped; change it here if needed.
-DTA_ROBUST_LABEL <- "Supplementary Table S7"
+# diagnostic_paired_comparison.csv. v1.2.0: proposed as new Supplementary
+# Table S9 (S6 is the SMD-derived AUC and S7 the clinical context table in the
+# submitted supplement); change it here if the numbering changes.
+DTA_ROBUST_LABEL <- "Supplementary Table S9"
 
 short_model <- function(m) {
   ifelse(is.na(m), "",
@@ -403,10 +424,10 @@ render_dta_robustness_docx <- function(file) {
   diff_n <- if (!is.null(pair)) unique(pair$study[!pair$same_group_sizes]) else character(0)
   fn <- c(
     "iNPH was the positive diagnosis. Every analysis uses the rules of the main analysis: a bivariate random-effects (Reitsma) model when at least 4 studies contribute and the between-study correlation is not at its boundary; otherwise separate random-effects logit models for sensitivity and specificity; 0.5 added to each cell of a study table containing a zero. No pooled estimate is given for fewer than 3 studies.",
-    "Count source C: the printed sensitivity or specificity cannot be reconciled with the stated group sizes (Supplementary Table S5).",
+    "Count source C: the reconstructed counts depend on the denominator rule described in Supplementary Table S5.",
     "QUADAS-2 domain 3 high risk: the reference diagnosis was not independent of CSF biomarkers (Abu-Rumeileh 2019, AD classification used CSF profiles including A\u03B242; Kawamura 2021, p-tau181 determined iNPH eligibility).",
     if (length(alt_studies)) paste0("Alternative denominators: the count-source C tables were reconstructed with the alternative denominators documented in the extraction audit (", paste(short_study(alt_studies), collapse = ", "), ").") else NULL,
-    "Kawamura 2021 added: the derivation-cohort p-tau181 result, excluded from the main analysis because p-tau181 contributed to eligibility.",
+    "Kawamura 2021 added: the derivation-cohort p-tau181 result, excluded from the main analysis because p-tau181 contributed to eligibility. Omitting Hoshi 2021 also serves as a check for spectrum bias: its iNPH patients were shunt-responsive and recruited without raised AD core biomarkers.",
     "\u03C1, between-study correlation of logit sensitivity and logit false-positive rate (FPR); values at \u00B11 indicate the boundary at which the summary ROC curve is not identifiable. \u03C4\u00B2, between-study variance on the logit scale.",
     paste0("Studies reporting both markers are compared descriptively only; too few studies allowed a formal comparison",
            if (length(diff_n)) paste0(", and ", paste(short_study(diff_n), collapse = ", "), " reported different evaluable group sizes for the two markers") else "",
@@ -555,6 +576,40 @@ render_table_s4_docx <- function(parts, file) {
 
 
 # =============================================================================
+# SUPPLEMENTARY TABLE S6  —  SMD-derived AUC (exploratory; restored in v1.2.0)
+# =============================================================================
+render_table_s6_docx <- function(file) {
+  p <- file.path(PATHS$tables, "Supplementary_Table_S6_data.csv")
+  if (!file.exists(p)) {
+    message("  Supplementary Table S6 skipped: ", basename(p),
+            " not found (re-run Step 03)")
+    return(invisible(NULL))
+  }
+  s6 <- read.csv(p, stringsAsFactors = FALSE, fileEncoding = "UTF-8")
+  doc <- read_docx()
+  doc <- body_add_par(doc,
+    "Supplementary Table S6. Exploratory standardized mean difference-derived AUC estimates of CSF biomarkers",
+    style = "heading 2")
+  m <- data.frame(
+    Biomarker  = biomarker_label(s6$biomarker),
+    Comparison = vapply(s6$comparison, function(x) comparison_style(x)$label,
+                        character(1)),
+    Studies    = s6$k,
+    AUC        = sprintf("%.2f (%.2f to %.2f)", s6$auc, s6$auc_lo, s6$auc_hi),
+    stringsAsFactors = FALSE)
+  names(m) <- c("Biomarker", "Comparison", "No. of Studies", "AUC (95% CI)")
+  doc <- body_add_table(doc, m, style = "table_template")
+  doc <- body_add_par(doc, "", style = "Normal")
+  fn <- c(
+    "AUC = \u03A6(|SMD|/\u221A2) (McGraw and Wong), where \u03A6 is the standard normal cumulative distribution function and SMD is the random-effects pooled standardized mean difference of Supplementary Table S3. The confidence limits are the transformed limits of the SMD; when the SMD confidence interval includes 0, the lower limit is 0.50.",
+    "The transformation assumes normally distributed biomarker values with equal variances in both groups. The estimates describe theoretical discrimination and are not observed diagnostic accuracy; empirical estimates are in Supplementary Table S5.",
+    "AUC, area under the receiver operating characteristic curve; CI, confidence interval; CSF, cerebrospinal fluid; iNPH, idiopathic normal pressure hydrocephalus; SMD, standardized mean difference.")
+  for (line in fn) doc <- body_add_par(doc, line, style = "Normal")
+  print(doc, target = file)
+  message("  wrote ", file)
+}
+
+# =============================================================================
 # BUILD ALL TABLES
 # =============================================================================
 message("Building manuscript tables ...")
@@ -575,9 +630,29 @@ render_smd_docx(ts3,
 ts5 <- build_table_s5()
 render_table_s5_docx(ts5, file.path(PATHS$tables, "Supplementary_Table_S5.docx"))
 
-# Supplementary Table S7 - robustness of the diagnostic accuracy estimates
+# Supplementary Table S6 - SMD-derived AUC (exploratory)
+render_table_s6_docx(file.path(PATHS$tables, "Supplementary_Table_S6.docx"))
+
+# Supplementary Table S8 - 2x2 counts and group sizes (CSV for the hand-made
+# table), main analyses plus the Kawamura p-tau181 sensitivity row.
+s8 <- ts5$counts
+s8$Analysis <- "Main"
+if (!is.null(ts5$kawamura) && nrow(ts5$kawamura) == 1) {
+  k1 <- ts5$kawamura
+  s8 <- rbind(s8, data.frame(
+    Study = short_study(k1[[1]]), Biomarker = biomarker_label("pTau181"),
+    TP = as.integer(k1$tp), FP = as.integer(k1$fp),
+    FN = as.integer(k1$fn), TN = as.integer(k1$tn),
+    iNPH = as.integer(k1$tp + k1$fn), AD = as.integer(k1$fp + k1$tn),
+    Source = "", Analysis = "Sensitivity analysis only",
+    stringsAsFactors = FALSE))
+}
+write.csv(s8, file.path(PATHS$tables, "Supplementary_Table_S8_counts.csv"),
+          row.names = FALSE, fileEncoding = "UTF-8")
+
+# Supplementary Table S9 (proposed) - robustness of the diagnostic estimates
 render_dta_robustness_docx(file.path(PATHS$tables,
-                                     "Supplementary_Table_S7_diagnostic_robustness.docx"))
+                                     "Supplementary_Table_S9_diagnostic_robustness.docx"))
 
 # Supplementary Table S4 - reported CSF concentrations, lumbar only.
 # Reinstated in the revision at the lead author's request. Rows are combined
@@ -613,4 +688,6 @@ message("  Table2.docx                  - principal biomarkers (SMD only)")
 message("  Supplementary_Table_S3.docx  - all meta-analysed biomarkers (SMD)")
 message("  Supplementary_Table_S4.docx  - weighted mean lumbar CSF concentrations (pg/mL)")
 message("  Supplementary_Table_S5.docx  - empirical diagnostic accuracy (p-tau181, Abeta42 vs AD)")
-message("  Supplementary_Table_S7_diagnostic_robustness.docx - sensitivity analyses, model details, paired markers")
+message("  Supplementary_Table_S6.docx  - SMD-derived AUC (exploratory)")
+message("  Supplementary_Table_S8_counts.csv - 2x2 counts and group sizes for Table S8")
+message("  Supplementary_Table_S9_diagnostic_robustness.docx - sensitivity analyses, model details, paired markers")

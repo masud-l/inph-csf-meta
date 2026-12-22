@@ -16,9 +16,10 @@
 #                            applicability A1-A3; colour + symbol (+ ? -)
 #   B. Judgements by domain  number of studies (of 7) with each judgement
 #
-# Judgements are those in Supplementary Table S9 (reasons there). An alternative
-# judgement of high is marked with a dagger (Hoshi 2021 D3, tested in
-# Supplementary Table S7; Kapaki 2007 and Schirinzi 2015 D4).
+# Judgements are those in data/quadas2_judgements.csv (reasons in the QUADAS-2
+# table of the supplement). An alternative judgement of high is marked with a
+# dagger (Hoshi 2021 D3, tested by omission in Supplementary Table S9;
+# Kapaki 2007 and Schirinzi 2015 D4).
 #
 # Inputs : data/quadas2_judgements.csv
 #          (study, index_tests, domain, judgement, alternative_high)

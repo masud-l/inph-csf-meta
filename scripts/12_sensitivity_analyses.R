@@ -45,7 +45,7 @@
 # output/tables/sensitivity_smd.csv
 # output/tables/sensitivity_dual_comparator_studies.csv
 # output/tables/sensitivity_age_torretta.csv
-# output/tables/Supplementary_Table_S6_sensitivity.docx
+# output/tables/Repository_Table_R1_SMD_sensitivity.docx
 # output/tables/session_info.txt
 #
 # Run order
@@ -65,7 +65,7 @@ library(officer)
 
 # Proposed number: S6 became free when the SMD-derived AUC tables were
 # dropped. Change here if the manuscript numbers it differently.
-SENS_TABLE_LABEL <- "Supplementary Table S6"
+SENS_TABLE_LABEL <- "Repository Table R1"   # v1.2.0: not in the submitted supplement (S6/S8 there are other tables)
 
 # Reports from the same centre or series whose participants may overlap
 # (not stated in the publications). The one-report scenario keeps, for each
@@ -364,7 +364,7 @@ fn <- c(
   "AD, Alzheimer disease; CI, confidence interval; iNPH, idiopathic normal pressure hydrocephalus; MCI, mild cognitive impairment; SMD, standardized mean difference."
 )
 for (line in fn) doc <- body_add_par(doc, line, style = "Normal")
-out_docx <- file.path(PATHS$tables, "Supplementary_Table_S6_sensitivity.docx")
+out_docx <- file.path(PATHS$tables, "Repository_Table_R1_SMD_sensitivity.docx")
 print(doc, target = out_docx)
 message("\n  wrote ", out_docx)
 

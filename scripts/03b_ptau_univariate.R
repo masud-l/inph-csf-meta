@@ -6,8 +6,8 @@
 # Why this script exists
 # ----------------------
 # For p-tau181 (iNPH vs AD) the bivariate Reitsma model reaches the boundary
-# of the between-study correlation (rho = -1). Its summary ROC curve and AUC
-# are therefore not reported (the earlier AUC of 0.96 was withdrawn). Instead,
+# of the between-study correlation (|rho| > 0.99). Its summary ROC curve and AUC
+# are therefore not reported. Instead,
 # sensitivity and specificity are pooled in separate random-effects logit
 # models (REML), as reported in Supplementary Table S5. Aβ42 is also pooled
 # this way here as a cross-check; its primary estimate remains the bivariate
@@ -82,8 +82,6 @@ write.csv(loo, file.path(PATHS$tables, "diagnostic_univariate_loo.csv"),
 
 print(res[, c("biomarker", "k", "sensitivity", "sens_lo", "sens_hi",
               "specificity", "spec_lo", "spec_hi")], row.names = FALSE)
-message("\nExpected p-tau181 (Supplementary Table S5): sensitivity 90.8 (78.1-96.5), ",
-        "specificity 87.6 (82.9-91.1).")
-message("Expected Abeta42 univariate cross-check: sensitivity 52.9 (30.5-74.2), ",
-        "specificity 83.3 (74.9-89.3). Primary Abeta42 = bivariate in script 03 ",
-        "(52.4 / 82.1).")
+message("\nPrimary estimates: p-tau181 as above (Supplementary Table S5); ",
+        "Abeta42 from the bivariate model in script 03 (diagnostic_pooled.csv). ",
+        "The Abeta42 row above is a univariate cross-check only.")

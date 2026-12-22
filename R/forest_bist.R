@@ -9,8 +9,11 @@
 # ways - the bold biomarker title, a colour-coded comparison subtitle, and the
 # pooled diamond drawn in the comparison's accent colour.
 #
-# The plot is assembled with patchwork from three vertically-aligned panels:
-#   [ study labels ] [ forest ] [ numeric SMD (95% CI) + weight ]
+# The plot is assembled with patchwork from four vertically-aligned panels:
+#   [ study labels ] [ group sizes ] [ forest ] [ numeric SMD (95% CI) + weight ]
+# v1.2.0 (Reviewer request): the group-size panel shows the number of iNPH
+# patients and of comparator participants per study, with the totals on the
+# pooled row and in the caption.
 # Sharing one y-scale across panels guarantees the rows line up exactly.
 # =============================================================================
 
@@ -35,7 +38,9 @@
   df <- data.frame(
     study    = es$study,
     estimate = as.numeric(es$yi),
-    se       = sqrt(as.numeric(es$vi))
+    se       = sqrt(as.numeric(es$vi)),
+    n_inph   = if (!is.null(es$En)) as.integer(es$En) else NA_integer_,
+    n_comp   = if (!is.null(es$Cn)) as.integer(es$Cn) else NA_integer_
   )
   df$ci_lb <- df$estimate - 1.96 * df$se
   df$ci_ub <- df$estimate + 1.96 * df$se
@@ -142,6 +147,31 @@ forest_bist <- function(result,
     theme_void(base_family = BIST_FONT) +
     theme(plot.margin = margin(12, 2, 12, 8))
 
+  # --- Panel 1b: group sizes (iNPH | comparator), totals on the pooled row --
+  comp_abbr <- if (grepl("HC$", comparison)) "HC" else
+               if (grepl("AD$", comparison)) "AD" else "Control"
+  tot_inph <- sum(df$n_inph, na.rm = TRUE)
+  tot_comp <- sum(df$n_comp, na.rm = TRUE)
+  fmt_n    <- function(x) ifelse(is.na(x), "\u2014",
+                                formatC(x, big.mark = ",", format = "d"))
+  p_n <- ggplot(df) +
+    geom_text(aes(x = 0.50, y = y, label = fmt_n(n_inph)),
+              hjust = 1, size = 3.0, colour = BIST_BLACK) +
+    geom_text(aes(x = 0.98, y = y, label = fmt_n(n_comp)),
+              hjust = 1, size = 3.0, colour = BIST_BLACK) +
+    annotate("text", x = 0.50, y = 1, label = fmt_n(tot_inph),
+             hjust = 1, fontface = "bold", size = 3.0, colour = BIST_BLACK) +
+    annotate("text", x = 0.98, y = 1, label = fmt_n(tot_comp),
+             hjust = 1, fontface = "bold", size = 3.0, colour = BIST_BLACK) +
+    annotate("text", x = 0.50, y = header_y, label = "iNPH",
+             hjust = 1, fontface = "bold", size = 3.0, colour = BIST_BLACK) +
+    annotate("text", x = 0.98, y = header_y, label = comp_abbr,
+             hjust = 1, fontface = "bold", size = 3.0, colour = BIST_BLACK) +
+    scale_x_continuous(limits = c(0, 1), expand = c(0, 0)) +
+    y_scale +
+    theme_void(base_family = BIST_FONT) +
+    theme(plot.margin = margin(12, 2, 12, 2))
+
   # --- Panel 2: the forest (diamond + pooled line in comparison colour) ------
   p_for <- ggplot() +
     geom_vline(xintercept = 0, colour = BIST_GREY, linewidth = 0.4) +
@@ -220,6 +250,12 @@ forest_bist <- function(result,
             nrow(df), MIN_K)
   }
 
+  # Participants (v1.2.0): group totals over the studies shown.
+  cap <- paste0(cap, sprintf(
+    "\nParticipants: %s (iNPH %s; %s %s) in %d %s.",
+    fmt_n(tot_inph + tot_comp), fmt_n(tot_inph), comp_abbr, fmt_n(tot_comp),
+    nrow(df), if (nrow(df) == 1) "study" else "studies"))
+
   # Explain the prediction-interval line in the caption (last line).
   if (show_pi)
     cap <- paste0(cap, sprintf(
@@ -227,8 +263,8 @@ forest_bist <- function(result,
       pi_lb, pi_ub))
 
   # --- Compose: title = biomarker, subtitle = comparison (colour-coded) ------
-  combined <- patchwork::wrap_plots(p_lab, p_for, p_num,
-                                    widths = c(2.6, 4.2, 2.4)) +
+  combined <- patchwork::wrap_plots(p_lab, p_n, p_for, p_num,
+                                    widths = c(2.8, 1.35, 3.9, 2.9)) +
     patchwork::plot_annotation(
       title    = bm_label,
       subtitle = cs$label,

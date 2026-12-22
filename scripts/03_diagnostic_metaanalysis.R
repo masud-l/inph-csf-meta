@@ -7,35 +7,43 @@
 # -------
 # Cerebrospinal fluid biomarkers distinguishing idiopathic normal pressure
 # hydrocephalus (iNPH) from healthy controls and Alzheimer disease:
-# a systematic review and meta-analysis (41 studies).
+# a systematic review (40 reports) and meta-analysis (39 reports).
 #
 # Purpose
 # -------
 # Pool empirical sensitivity, specificity, and AUC for biomarkers with
 # sufficient studies reporting paired 2x2 data. In the included literature
 # this was possible only for iNPH vs Alzheimer disease (AB42, k = 5;
-# p-tau181, k = 6, Kawamura 2021 included).
+# p-tau181, k = 5; Kawamura 2021 p-tau181 as a sensitivity analysis).
 #
-# DATA (26 Nov 2026): data/diagnostic_performance.xlsx is the SUBMITTED
-# version (Sheet1 only), restored from Archieved/data/ at the lead author's
-# decision. The corrected revision workbook is kept as
-# data/diagnostic_performance_corrected_2026-11-26.xlsx.
+# DATA (v1.2.0, 22 Dec 2026): data/diagnostic_performance.xlsx holds the 2x2
+# tables verified against the primary papers. Every table is oriented with
+# iNPH as the positive condition (TP/FN in iNPH, FP/TN in AD). Denominators
+# are the group sizes that reproduce every printed rate for that marker when
+# two or more rates agree; otherwise the enrolled group size with the nearest
+# whole-number counts. Sheets: Sheet1 (primary tables), Not_primary (Kawamura
+# p-tau181 sensitivity row and the R1-submitted counts kept as an audit
+# trail), Notes (count source, QUADAS-2 domain 3), Alt_counts (alternative
+# denominators). The R1-submitted workbook (v1.1.0) is kept as
+# data/superseded/diagnostic_performance_submitted_R1.xlsx and is not read.
 #
 # Methods
 # -------
 # - Bivariate random-effects (Reitsma) model via mada::reitsma().
 # - Continuity correction of 0.5 for studies with a zero cell.
 # - Summary operating point, SROC curve, and pooled AUC.
-# - Between-study correlation at its boundary (|rho| > 0.99): handled as set
-#   by DTA_BOUNDARY_FALLBACK in R/meta_diagnostic.R (FALSE = report the
-#   bivariate results as submitted; rho is recorded in the outputs).
-# - Sensitivity analysis (as submitted): p-tau181 excluding Kawamura et al.
-#   2021, written as "p-tau181 (excl. Kawamura)". If a "Not_primary" sheet
-#   with a reserved Kawamura row exists (corrected workbook), the add-back
-#   analysis below is run instead.
-# - (Revision) The SMD-derived AUC, pnorm(|SMD|/sqrt(2)), was removed: a single
-#   empirical comparison cannot validate it, and it is not reported.
-# - Estimates from 5-6 studies are reported as preliminary.
+# - Between-study correlation at its boundary (|rho| > 0.99): separate
+#   univariate random-effects logit models, no SROC curve or AUC
+#   (DTA_BOUNDARY_FALLBACK = TRUE in R/meta_diagnostic.R); rho is recorded.
+# - Sensitivity analyses: leave-one-out; Kawamura 2021 p-tau181 added back
+#   (eligibility depended on p-tau181); the leave-one-out row omitting
+#   Hoshi 2021 doubles as the spectrum-bias check (iNPH recruited with normal
+#   AD core biomarkers); count-source C tables excluded; QUADAS-2
+#   domain 3 high risk excluded; alternative denominators substituted.
+# - SMD-derived AUC, pnorm(|SMD|/sqrt(2)) (McGraw & Wong), restored in v1.2.0
+#   for Supplementary Table S6 (exploratory; theoretical discrimination, not
+#   observed accuracy). Computed from the pooled SMDs of Step 02.
+# - Estimates from 5 studies are reported as preliminary.
 #
 # Inputs
 # ------
@@ -51,6 +59,7 @@
 # output/tables/diagnostic_sensitivity.csv      (revision: robustness)
 # output/tables/diagnostic_model_details.csv    (revision: R1.5)
 # output/tables/diagnostic_paired_comparison.csv (revision: R1.5)
+# output/tables/Supplementary_Table_S6_data.csv  (v1.2.0: SMD-derived AUC)
 #
 # Run order
 # ---------
@@ -257,6 +266,21 @@ pooled_tbl <- dplyr::bind_rows(pooled_rows)
 write.csv(pooled_tbl, file.path(PATHS$tables, "diagnostic_pooled.csv"),
           row.names = FALSE)
 message("\nPooled diagnostic estimates written to diagnostic_pooled.csv")
+
+# ---- Supplementary Table S6: SMD-derived AUC (exploratory) -----------------
+# Restored in v1.2.0. One row per meta-analysed SMD (k >= MIN_K, Step 02);
+# the study counts are those of Table 2 / Supplementary Table S3.
+smd_pooled <- read.csv(file.path(PATHS$tables, "smd_pooled_estimates.csv"),
+                       stringsAsFactors = FALSE)
+s6 <- smd_pooled[smd_pooled$k >= MIN_K & !is.na(smd_pooled$estimate), ,
+                 drop = FALSE]
+s6 <- cbind(s6[, c("comparison", "biomarker", "k", "estimate", "ci_lb", "ci_ub")],
+            smd_to_auc(s6$estimate, s6$ci_lb, s6$ci_ub))
+s6 <- s6[order(match(s6$comparison, c("iNPH_vs_AD", "iNPH_vs_HC")), -s6$auc), ]
+write.csv(s6, file.path(PATHS$tables, "Supplementary_Table_S6_data.csv"),
+          row.names = FALSE)
+message("SMD-derived AUC (", nrow(s6), " rows) written to ",
+        "Supplementary_Table_S6_data.csv")
 
 saveRDS(list(per_study = per_study, reitsma = reitsma_results,
              pooled = pooled_tbl),

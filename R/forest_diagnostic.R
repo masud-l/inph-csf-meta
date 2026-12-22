@@ -52,11 +52,45 @@ paired_dta_forest <- function(per_study, pooled = NULL, comparison = NULL) {
             plot.margin = margin(12, 8, 12, 8))
   }
 
-  p_sens <- one_panel("sens", "sens_lo", "sens_hi", "Sensitivity")
-  p_spec <- one_panel("spec", "spec_lo", "spec_hi", "Specificity")
+
+  # Study-level counts (v1.2.0, Reviewer request): TP, FP, FN, TN and the
+  # group sizes (iNPH = TP + FN, AD = FP + TN), with group totals on the
+  # pooled row. Counts are shown before any continuity correction.
+  has_counts <- all(c("tp", "fp", "fn", "tn") %in% names(ps))
+  hdr_y <- max(ps$y) + 0.8 - 0.35
+  y_lim <- c(0.4, max(ps$y) + 1.3)
+  comp_abbr <- if (grepl("AD$", comparison)) "AD" else "Control"
+  tot_inph <- sum(ps$n_inph); tot_comp <- sum(ps$n_ctrl)
+  if (has_counts) {
+    cols <- list(c("tp", "TP"), c("fp", "FP"), c("fn", "FN"), c("tn", "TN"),
+                 c("n_inph", "iNPH"), c("n_ctrl", comp_abbr))
+    xs <- seq(0.12, 0.97, length.out = length(cols))
+    # Long format: one text layer for all cells (avoids lazy evaluation of
+    # loop variables inside aes()).
+    cell <- do.call(rbind, lapply(seq_along(cols), function(j)
+      data.frame(x = xs[j], y = ps$y, lab = as.character(ps[[cols[[j]][1]]]))))
+    hdr  <- data.frame(x = xs, y = hdr_y,
+                       lab = vapply(cols, `[`, character(1), 2))
+    p_cnt <- ggplot() +
+      geom_text(data = cell, aes(x = x, y = y, label = lab), hjust = 1,
+                size = 3.0, colour = BIST_BLACK) +
+      geom_text(data = hdr, aes(x = x, y = y, label = lab), hjust = 1,
+                fontface = "bold", size = 3.0, colour = BIST_BLACK)
+    p_cnt <- p_cnt +
+      annotate("text", x = xs[5], y = 1, label = tot_inph, hjust = 1,
+               fontface = "bold", size = 3.0, colour = BIST_BLACK) +
+      annotate("text", x = xs[6], y = 1, label = tot_comp, hjust = 1,
+               fontface = "bold", size = 3.0, colour = BIST_BLACK) +
+      scale_x_continuous(limits = c(0, 1), expand = c(0, 0)) +
+      scale_y_continuous(limits = y_lim, expand = c(0, 0)) +
+      theme_void(base_family = BIST_FONT) +
+      theme(plot.margin = margin(12, 4, 12, 2))
+  }
 
   p_lab <- ggplot(ps) +
     geom_text(aes(x = 0, y = y, label = study), hjust = 0, size = 3.0) +
+    annotate("text", x = 0, y = hdr_y, label = "Study", hjust = 0,
+             fontface = "bold", size = 3.0) +
     { if (has_pool)
         annotate("text", x = 0, y = 1, label = "Pooled estimate",
                  hjust = 0, fontface = "bold", size = 3.0) } +
@@ -64,6 +98,9 @@ paired_dta_forest <- function(per_study, pooled = NULL, comparison = NULL) {
     scale_y_continuous(limits = y_lim, expand = c(0, 0)) +
     theme_void(base_family = BIST_FONT) +
     theme(plot.margin = margin(12, 2, 12, 8))
+
+  p_sens <- one_panel("sens", "sens_lo", "sens_hi", "Sensitivity")
+  p_spec <- one_panel("spec", "spec_lo", "spec_hi", "Specificity")
 
   uni <- has_pool && "model" %in% names(pooled) &&
          grepl("^univariate", pooled$model[1])
@@ -76,7 +113,13 @@ paired_dta_forest <- function(per_study, pooled = NULL, comparison = NULL) {
   else
     "Single study - descriptive estimate only; no bivariate model fitted."
 
-  patchwork::wrap_plots(p_lab, p_sens, p_spec, widths = c(2.6, 3.4, 3.4)) +
+  cap <- paste0(cap, sprintf("\nParticipants: %d (iNPH %d; %s %d) in %d studies. iNPH is the positive condition.",
+                             tot_inph + tot_comp, tot_inph, comp_abbr,
+                             tot_comp, nrow(ps)))
+  plots  <- if (has_counts) list(p_lab, p_cnt, p_sens, p_spec)
+            else list(p_lab, p_sens, p_spec)
+  widths <- if (has_counts) c(2.6, 3.0, 3.4, 3.4) else c(2.6, 3.4, 3.4)
+  patchwork::wrap_plots(plots, widths = widths) +
     patchwork::plot_annotation(
       title    = paste(bm_label, "- diagnostic accuracy"),
       subtitle = cs$label,

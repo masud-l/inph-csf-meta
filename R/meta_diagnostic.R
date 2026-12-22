@@ -4,9 +4,9 @@
 # Bivariate (Reitsma) model for paired sensitivity / specificity, plus
 # per-study exact (Clopper-Pearson) confidence intervals.
 #
-# SCOPE NOTE: only iNPH-vs-AD has enough studies to pool (submitted counts:
-# ab42 k = 5, p-tau181 k = 6). iNPH-vs-HC and sAPP-alpha each have a single
-# study and are handled descriptively. The bivariate model needs >= 4 studies
+# SCOPE NOTE: only iNPH-vs-AD has enough studies to pool (v1.2.0 verified
+# counts: ab42 k = 5, p-tau181 k = 5; Kawamura 2021 p-tau181 in a sensitivity
+# analysis). sAPP-alpha has a single study and is handled descriptively. The bivariate model needs >= 4 studies
 # and is only stable at >= 10 - treat the pooled estimates as exploratory.
 # When the between-study correlation reaches its boundary (|rho| >
 # RHO_BOUNDARY), the behaviour is set by DTA_BOUNDARY_FALLBACK (below).
@@ -30,6 +30,7 @@ diagnostic_per_study <- function(d) {
     study      = d$study,
     biomarker  = d$biomarker,
     comparison = d$comparison,
+    tp = d$tp, fn = d$fn, fp = d$fp, tn = d$tn,
     n_inph     = d$tp + d$fn,
     n_ctrl     = d$fp + d$tn,
     sens = sens[, "est"], sens_lo = sens[, "lo"], sens_hi = sens[, "hi"],
@@ -100,14 +101,16 @@ diagnostic_per_study <- function(d) {
 RHO_BOUNDARY <- 0.99
 
 # What to do when rho reaches the boundary.
-#   FALSE (current setting): report the bivariate (Reitsma) estimates, SROC
-#          curve and AUC as in the submitted manuscript. Restored on
-#          26 Nov 2026 at the lead author's decision. With the submitted
-#          counts both Abeta42 and p-tau181 have rho = 1.000; the value is
-#          still recorded in the summary (column rho) and model-details table.
-#   TRUE : switch to separate univariate logit models, no SROC curve or AUC
-#          (the approach used in the intermediate revision draft).
-DTA_BOUNDARY_FALLBACK <- FALSE
+#   TRUE (current setting, v1.2.0): switch to separate univariate logit
+#          models and report no SROC curve or AUC. The bivariate fit is kept
+#          (fit_bivariate) and its rho is recorded in the summary and in
+#          diagnostic_model_details.csv.
+#   FALSE: report the bivariate estimates, SROC curve and AUC even at the
+#          boundary. This was the setting of v1.1.0 (26 Nov 2026), which
+#          pooled the R1-submitted counts; both markers then had rho = 1.000.
+# Changed back to TRUE on 22 Dec 2026, agreed by both first authors, together
+# with the switch to the 2x2 tables verified against the primary papers.
+DTA_BOUNDARY_FALLBACK <- TRUE
 
 # ---- Separate univariate random-effects logit models (fallback) ------------
 # Used when the bivariate correlation reaches its boundary. Same continuity
@@ -311,4 +314,18 @@ reitsma_drop_study <- function(d, drop_pattern) {
   run_reitsma_one(keep)
 }
 
-# (Revision) smd_to_auc() removed - SMD-derived AUC is no longer reported.
+# ---- SMD-derived AUC (Supplementary Table S6, exploratory) -------------------
+# Restored in v1.2.0 (removed in v1.0.0/v1.1.0; Table S6 is kept in the
+# article). McGraw & Wong transformation: AUC = pnorm(|SMD| / sqrt(2)),
+# assuming normal distributions with equal variances in both groups. It is a
+# theoretical discrimination index derived from the pooled SMD, not observed
+# diagnostic accuracy. The confidence limits are the transformed limits of the
+# SMD; when the SMD confidence interval includes 0 the lower limit is 0.5.
+smd_to_auc <- function(est, ci_lb, ci_ub) {
+  f   <- function(x) stats::pnorm(abs(x) / sqrt(2))
+  auc <- f(est)
+  crosses <- ci_lb <= 0 & ci_ub >= 0
+  lo <- ifelse(crosses, 0.5, pmin(f(ci_lb), f(ci_ub)))
+  hi <- ifelse(crosses, f(pmax(abs(ci_lb), abs(ci_ub))), pmax(f(ci_lb), f(ci_ub)))
+  data.frame(auc = auc, auc_lo = lo, auc_hi = hi)
+}

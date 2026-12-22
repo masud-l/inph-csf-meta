@@ -27,8 +27,10 @@
 # (Figures_v3.pptx, eFigures 1-9); restored 27 Nov 2026 after the revision
 # layout had dropped four pooled analyses (sAPPb, MCP-1 and IL-8 vs HC; sAPPb
 # vs AD) that have k >= 3 in the final dataset:
-#   Figure 3          A Abeta42 SROC | B p-tau181 SROC (as submitted; restored
-#                     26 Nov 2026 with the submitted diagnostic counts)
+#   Figure 3          A Abeta42 | B p-tau181, each an SROC when the bivariate
+#                     model is identifiable, otherwise a paired sensitivity/
+#                     specificity forest with 2x2 counts (v1.2.0: Abeta42
+#                     SROC; p-tau181 forest, correlation at its boundary)
 #   Suppl. Figure S1  HC principal: A Abeta42, B p-tau181, C NfL, D sAPPa
 #   Suppl. Figure S2  HC other pooled: A Total tau | B sAPPb, C Abeta40,
 #                     D MCP-1, E IL-8
@@ -142,7 +144,9 @@ smd_panel <- function(bm, cmp, label) {
   p <- forest_bist(r, order_by = "effect") +
     plot_annotation(title = label, theme = annot_theme(cmp))
   k <- r$summary$k
-  panel(p, 6.5, max(MIN_H_SMD, 1.6 + 0.32 * (k + 1)))
+  # v1.2.0: wider (7.4 in) for the group-size columns; +0.2 in for the
+  # participants line of the caption.
+  panel(p, 7.4, max(MIN_H_SMD, 1.8 + 0.32 * (k + 1)))
 }
 
 loo_panel <- function(bm_file, bm_ref, cmp, label) {
@@ -263,21 +267,36 @@ message("Building composite figures (final width ", FINAL_WIDTH, " in) ...")
 
 # ---- Figure 3: diagnostic accuracy vs AD ------------------------------------
 safe_build("Figure 3", {
-  # Two bivariate SROC panels, as in the submitted manuscript: A Abeta42
-  # (k = 5), B p-tau181 (k = 6). Both fits have rho = 1 (see
-  # diagnostic_model_details.csv); DTA_BOUNDARY_FALLBACK = FALSE keeps them.
-  sroc_panel <- function(bm, label) {
+  # One panel per marker. A marker with an identifiable bivariate model
+  # (r$fit not NULL) gets an SROC plot; a marker whose between-study
+  # correlation reached the boundary (DTA_BOUNDARY_FALLBACK = TRUE: separate
+  # univariate models, no SROC/AUC) gets the paired sensitivity/specificity
+  # forest with its 2x2 counts. v1.2.0: Abeta42 SROC (rho = 0.83), p-tau181
+  # paired forest (rho = 1.000).
+  dta_panel <- function(bm, label) {
     r <- dr$reitsma[[bm]]
-    if (is.null(r) || is.null(r$fit))
-      stop("no bivariate fit for ", bm,
-           " (check DTA_BOUNDARY_FALLBACK in R/meta_diagnostic.R)")
-    sroc_bist(r$fit, dta = r$data, title = label,
-              auc = r$summary$AUC, comp = AD, save = FALSE) + label_theme
+    if (is.null(r) || is.null(r$summary)) stop("no diagnostic result for ", bm)
+    if (!is.null(r$fit))
+      return(panel(sroc_bist(r$fit, dta = r$data, title = label,
+                             auc = r$summary$AUC, comp = AD, save = FALSE) +
+                     label_theme, 5.5, 5.5))
+    ps <- dplyr::filter(dr$per_study, biomarker == bm, comparison == AD)
+    p  <- paired_dta_forest(ps, r$summary, comparison = AD) +
+      plot_annotation(title = label, theme = annot_theme(AD))
+    panel(p, 11, max(4.2, 2.6 + 0.34 * nrow(ps)))
   }
-  save_composite(compose_rows(list(list(
-                   panel(sroc_panel("ab42",     "A. Aβ42"),    5.5, 5.5),
-                   panel(sroc_panel("p-tau181", "B. p-tau181"), 5.5, 5.5)))),
-                 "Figure3_diagnostic_accuracy")
+  pa <- dta_panel("ab42", "A. Aβ42")
+  pb <- dta_panel("p-tau181", "B. p-tau181")
+  # Stack the two panels when side by side would be too wide; a narrower
+  # panel (the SROC) is padded on the right so it keeps its aspect ratio.
+  widen <- function(pn, w) if (pn$w >= w) pn else
+    list(p = wrap_plots(pn$p, plot_spacer(), nrow = 1,
+                        widths = c(pn$w, w - pn$w)), w = w, h = pn$h)
+  rows <- if (pa$w + pb$w > 14) {
+    W <- max(pa$w, pb$w)
+    list(list(widen(pa, W)), list(widen(pb, W)))
+  } else list(list(pa, pb))
+  save_composite(compose_rows(rows), "Figure3_diagnostic_accuracy")
 })
 
 # ---- Supplementary Figures S1 / S4: principal biomarkers --------------------

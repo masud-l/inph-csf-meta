@@ -36,7 +36,7 @@
 # output/tables/subgroup_estimates.csv   (one row per group, tested or not)
 # output/tables/subgroup_tests.csv       (one row per test)
 # output/tables/subgroup_counts.csv      (study-level counts, all characteristics)
-# output/tables/Supplementary_Table_S8_subgroups.docx
+# output/tables/Repository_Table_R2_subgroups.docx
 #
 # Run order
 # ---------
@@ -53,7 +53,7 @@ if (!requireNamespace("officer", quietly = TRUE))
 library(officer)
 
 # Proposed number (next free supplementary table); change here if needed.
-SUBGROUP_TABLE_LABEL <- "Supplementary Table S8"
+SUBGROUP_TABLE_LABEL <- "Repository Table R2"   # v1.2.0: not in the submitted supplement (S6/S8 there are other tables)
 SUB_MIN_K <- 3
 OUTCOMES  <- c("AB42", "pTau181", "tTau", "NFL")
 ASSAY_COL <- c(AB42 = "assay_AB42", pTau181 = "assay_pTau181",
@@ -228,7 +228,7 @@ fn <- c(
   "AD, Alzheimer disease; CI, confidence interval; HC, healthy controls; iNPH, idiopathic normal pressure hydrocephalus; SMD, standardized mean difference."
 )
 for (line in fn) doc <- body_add_par(doc, line, style = "Normal")
-out_docx <- file.path(PATHS$tables, "Supplementary_Table_S8_subgroups.docx")
+out_docx <- file.path(PATHS$tables, "Repository_Table_R2_subgroups.docx")
 print(doc, target = out_docx)
 message("\n  wrote ", out_docx)
 message("\n13_subgroup_analyses.R complete.")
